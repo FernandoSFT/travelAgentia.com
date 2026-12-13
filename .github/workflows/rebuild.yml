@@ -1,24 +1,60 @@
 name: Rebuild Astro Site
 
 on:
+  pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
   repository_dispatch:
-    types:
-      - rebuild-web
+    types: [rebuild-web]
+
+permissions:
+  contents: read
 
 jobs:
-  build:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run check
+      - run: npm run booking:test
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run build:mock
+        env:
+          PUBLIC_PREVIEW: 'true'
+
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch')
     runs-on: ubuntu-latest
     steps:
       - name: Trigger Vercel Deploy Hook
+        env:
+          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: |
-          if [ -z "${{ secrets.VERCEL_DEPLOY_HOOK }}" ]; then
+          if [ -z "$VERCEL_DEPLOY_HOOK" ]; then
             echo "Error: VERCEL_DEPLOY_HOOK secret is not set."
             exit 1
           fi
-          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" -X POST "${{ secrets.VERCEL_DEPLOY_HOOK }}")
-          echo "Vercel deploy hook triggered with status code: $HTTP_STATUS"
-          if [ "$HTTP_STATUS" -ge 400 ]; then
-            echo "Failed to trigger Vercel deploy hook"
-            exit 1
-          fi
+          curl --silent --show-error --fail --max-time 30 --output /dev/null --request POST "$VERCEL_DEPLOY_HOOK"
+      - name: Verify the public program page
+        run: |
+          response="$(mktemp)"
+          for attempt in {1..20}; do
+            if curl --silent --show-error --fail --max-time 10 --output "$response" \
+              https://travelagentia.com/programa-implementacion-ia-agencias-viajes-enero-2027/ &&
+              grep -Fq '2.º Programa de Implementación de IA' "$response" &&
+              grep -Fq '/images/fernando-480.webp' "$response"; then
+              echo "The updated program is available on travelagentia.com."
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "The deploy hook responded, but travelagentia.com has not served the updated page."
+          exit 1
