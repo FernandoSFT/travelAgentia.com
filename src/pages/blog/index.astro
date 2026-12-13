@@ -8,7 +8,7 @@ import { Calendar, Tag, ArrowRight } from 'lucide-react';
 const posts = await getBlog();
 ---
 
-<Layout title="Blog | IA para Agencias de Viajes | TravelAgentIA">
+<Layout title="Blog | IA para Agencias de Viajes | TravelAgentIA" description="Artículos y recursos prácticos sobre el uso de inteligencia artificial en agencias de viajes.">
   <main class="pt-32 pb-20">
     <!-- HERO -->
     <section class="relative pb-20 overflow-hidden">
@@ -48,7 +48,7 @@ const posts = await getBlog();
 
             <div class="flex items-center gap-4 text-xs text-text-muted mb-4 font-jetbrains">
               <span class="flex items-center gap-1">
-                <Calendar class="w-3 h-3" />
+                <Calendar className="w-3 h-3" />
                 {post.Fecha?.start ? new Date(post.Fecha.start).toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' }) : 'Reciente'}
               </span>
             </div>
@@ -62,7 +62,7 @@ const posts = await getBlog();
             </p>
 
             <a href={`/blog/${post.Slug}`} class="flex items-center gap-2 text-gold-primary font-bold text-xs uppercase tracking-widest hover:text-gold-light transition-colors mt-auto">
-              Leer más <ArrowRight class="w-4 h-4" />
+              Leer más <ArrowRight className="w-4 h-4" />
             </a>
           </article>
         )) : (

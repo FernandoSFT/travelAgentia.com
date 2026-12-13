@@ -2,9 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Política de Cookies | TravelAgentIA">
+<Layout title="Política de Cookies | TravelAgentIA" description="Consulta cómo se guardan las preferencias y se activan los servicios opcionales del sitio.">
   <main class="min-h-screen pt-32 pb-20 bg-background relative">
-    <div class="absolute inset-0 bg-[url('/noise.png')] opacity-5 pointer-events-none"></div>
 
     <div class="container mx-auto px-4 relative z-10 max-w-3xl">
       <span class="font-jetbrains text-[#C9A84C] text-xs uppercase tracking-[0.2em] mb-4 block">LEGAL</span>
@@ -21,7 +20,7 @@ import Layout from '../layouts/Layout.astro';
           <h2 class="text-xl text-white font-semibold mb-3">Cookies utilizadas en este sitio</h2>
           <p>A continuación se detallan todas las tecnologías de seguimiento y almacenamiento empleadas:</p>
 
-          <div class="overflow-x-auto mt-4">
+          <div class="overflow-x-auto mt-4" tabindex="0" role="region" aria-label="Tabla de servicios y proveedores">
             <table class="w-full text-sm border-collapse">
               <thead>
                 <tr class="border-b border-white/20">
@@ -82,6 +81,7 @@ import Layout from '../layouts/Layout.astro';
 
         <section>
           <h2 class="text-xl text-white font-semibold mb-3">Transferencias internacionales</h2>
+          <p>Los reproductores de YouTube se cargan si activas los servicios funcionales o eliges cargar un vídeo. La analítica de Plausible se activa cuando la aceptas en las preferencias.</p>
           <p>Google LLC tiene su sede en Estados Unidos. Si activa las cookies funcionales, sus datos podrán ser transferidos a EE.UU. al amparo de las Cláusulas Contractuales Tipo (art. 46 RGPD) y la certificación de Google en el Marco de Privacidad de Datos UE-EE.UU.</p>
         </section>
 
@@ -89,17 +89,17 @@ import Layout from '../layouts/Layout.astro';
           <h2 class="text-xl text-white font-semibold mb-3">Cómo gestionar sus preferencias</h2>
           <p>Puede cambiar sus preferencias de cookies en cualquier momento haciendo clic en el botón <strong class="text-white">"Gestionar cookies"</strong> en el pie de página de este sitio. También puede configurar su navegador para bloquear o eliminar cookies:</p>
           <ul class="list-disc pl-5 space-y-1">
-            <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer" class="text-[#C9A84C] hover:underline">Google Chrome</a></li>
-            <li><a href="https://support.mozilla.org/es/kb/habilitar-y-deshabilitar-cookies-sitios-web-rastrear-preferencias" target="_blank" rel="noopener noreferrer" class="text-[#C9A84C] hover:underline">Mozilla Firefox</a></li>
-            <li><a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer" class="text-[#C9A84C] hover:underline">Apple Safari</a></li>
-            <li><a href="https://support.microsoft.com/es-es/windows/eliminar-y-administrar-cookies-168dab11-0753-043d-7c16-ede5947fc64d" target="_blank" rel="noopener noreferrer" class="text-[#C9A84C] hover:underline">Microsoft Edge</a></li>
+            <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer" class="text-[#C9A84C] underline">Google Chrome</a></li>
+            <li><a href="https://support.mozilla.org/es/kb/habilitar-y-deshabilitar-cookies-sitios-web-rastrear-preferencias" target="_blank" rel="noopener noreferrer" class="text-[#C9A84C] underline">Mozilla Firefox</a></li>
+            <li><a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer" class="text-[#C9A84C] underline">Apple Safari</a></li>
+            <li><a href="https://support.microsoft.com/es-es/windows/eliminar-y-administrar-cookies-168dab11-0753-043d-7c16-ede5947fc64d" target="_blank" rel="noopener noreferrer" class="text-[#C9A84C] underline">Microsoft Edge</a></li>
           </ul>
           <p class="mt-2">Tenga en cuenta que bloquear las cookies técnicas puede afectar al funcionamiento básico del sitio.</p>
         </section>
 
         <section>
           <h2 class="text-xl text-white font-semibold mb-3">Más información</h2>
-          <p>Para cualquier consulta relacionada con el uso de cookies puede contactarnos en <a href="mailto:automatiza2@automatiza2.com" class="text-[#C9A84C] hover:underline">automatiza2@automatiza2.com</a>. También puede consultar nuestra <a href="/privacidad" class="text-[#C9A84C] hover:underline">Política de Privacidad</a> y dirigirse a la <a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer" class="text-[#C9A84C] hover:underline">Agencia Española de Protección de Datos (AEPD)</a> para más información sobre sus derechos.</p>
+          <p>Para cualquier consulta relacionada con el uso de cookies puede contactarnos en <a href="mailto:automatiza2@automatiza2.com" class="text-[#C9A84C] underline">automatiza2@automatiza2.com</a>. También puede consultar nuestra <a href="/privacidad" class="text-[#C9A84C] underline">Política de Privacidad</a> y dirigirse a la <a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer" class="text-[#C9A84C] underline">Agencia Española de Protección de Datos (AEPD)</a> para más información sobre sus derechos.</p>
         </section>
 
         <p class="text-sm italic border-t border-white/10 pt-8">Última actualización: Mayo de 2026.</p>

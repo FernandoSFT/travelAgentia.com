@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import { GraduationCap, Briefcase, Mic2, ShieldCheck, Users, Wrench, Check } from 'lucide-react';
 ---
 
-<Layout title="Sobre Mí | Fernando Córdoba | Consultor IA para Agencias de Viajes" ogImage="/images/og/og-sobre-mi.png">
+<Layout title="Sobre Mí | Fernando Córdoba | Consultor IA para Agencias de Viajes" description="Conoce a Fernando Córdoba, agente de viajes en activo y consultor de IA especializado en agencias." ogImage="/images/og/og-sobre-mi.png">
   <main class="pt-32 pb-20">
     <div class="container-custom">
       <!-- HERO SOBRE MÍ -->
@@ -11,7 +11,7 @@ import { GraduationCap, Briefcase, Mic2, ShieldCheck, Users, Wrench, Check } fro
         <div class="relative group">
           <div class="absolute -inset-4 bg-gold-primary/10 rounded-2xl blur-xl"></div>
           <div class="relative aspect-[4/5] bg-bg-dark border border-bg-border rounded-xl overflow-hidden shadow-2xl">
-            <img src="/images/fernando-elegante.jpg" alt="Fernando Córdoba" class="w-full h-full object-cover" />
+            <img src="/images/fernando-960.webp" alt="Fernando Córdoba" class="w-full h-full object-cover" />
             <div class="absolute inset-0 bg-gradient-to-t from-bg-dark via-transparent to-transparent"></div>
           </div>
         </div>
@@ -42,7 +42,7 @@ import { GraduationCap, Briefcase, Mic2, ShieldCheck, Users, Wrench, Check } fro
             { icon: Wrench, title: 'Arquitecto de Sistemas', desc: 'Experto en el desarrollo de flujos de trabajo sobre Notion, n8n y modelos LLM avanzados.' }
           ].map(h => (
             <div class="premium-card">
-              <h.icon class="w-10 h-10 text-gold-primary mb-6" />
+              <h.icon className="w-10 h-10 text-gold-primary mb-6" />
               <h3 class="text-xl mb-4 text-white font-playfair">{h.title}</h3>
               <p class="text-sm text-text-muted leading-relaxed">{h.desc}</p>
             </div>

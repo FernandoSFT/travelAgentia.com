@@ -1,7 +1,7 @@
 # TravelAgentIA (v3)
 
 Repositorio oficial para la web de TravelAgentIA.
-Arquitectura reconstruida con **Astro 4**, **Tailwind CSS** e **Integración Headless con Notion**.
+Arquitectura reconstruida con **Astro 7**, **Tailwind CSS** e **Integración Headless con Notion**.
 
 ## Stack Tecnológico
 
@@ -12,7 +12,7 @@ Arquitectura reconstruida con **Astro 4**, **Tailwind CSS** e **Integración Hea
 
 ## Requisitos Previos
 
-- Node.js 20+
+- Node.js 24
 - Token de integración de Notion (Secret)
 - Acceso a las bases de datos de Notion de TravelAgentIA.
 
@@ -20,7 +20,7 @@ Arquitectura reconstruida con **Astro 4**, **Tailwind CSS** e **Integración Hea
 
 1. Clona el repositorio y ejecuta la instalación:
    ```bash
-   npm install
+   npm ci
    ```
 
 2. Crea un archivo `.env.local` en la raíz del proyecto y añade tus variables:
@@ -48,6 +48,14 @@ Arquitectura reconstruida con **Astro 4**, **Tailwind CSS** e **Integración Hea
    ```
    Astro se conectará a Notion, descargará los datos y compilará las páginas. Visita `http://localhost:4321`.
 
+## Publicación y comprobaciones
+
+Antes de publicar, ejecuta `npm run lint`, `npm run check`, `npm run booking:test` y `npm audit --omit=dev --audit-level=high`. Usa `npm run build:mock` para validar la compilación sin servicios externos.
+
+El build de producción requiere el token de Notion, las fuentes que usan las páginas y los dos webhooks de recepción. Comprueba también que el aviso legal contiene texto. Si el proxy utiliza rutas del propio sitio para los webhooks, verifica que están configuradas en el servidor antes de publicar.
+
+El repositorio incluye un workflow que valida y llama al hook de Vercel. Si el dominio se sirve mediante Caddy, la publicación de Vercel y la actualización del directorio estático de Caddy se verifican por separado.
+
 ## Configuración Avanzada y Entornos
 
 ### Modo Mock (Pruebas locales sin API real)
@@ -66,7 +74,8 @@ Añade `NOTION_PREVIEW=true` en tu `.env.local` y se omitirá el filtro de "Publ
 - `NOTION_PREVIEW`: `true` o `false`. Si es true, ignora el check de `Publicado`.
 - `NOTION_MOCK`: `true` o `false`. Si es true, usa datos de prueba estáticos de `notion.mock.ts`.
 - `DS_*`: IDs de las bases de datos de Notion necesarias.
-- `PUBLIC_N8N_WEBHOOK`: Endpoint donde el formulario de `/contacto` arroja el POST del lead.
+- `PUBLIC_N8N_WEBHOOK`: Endpoint HTTPS o ruta del mismo sitio para los formularios de contacto y Agentes IA.
+- `PUBLIC_N8N_COURSE_WEBHOOK`: Endpoint HTTPS o ruta del mismo sitio para los formularios de ambas ediciones del programa.
 - `PUBLIC_CALENDAR_URL`: Enlace público iframe de Google Calendar u otra herramienta para cita previa.
 
 ### Analytics y SEO

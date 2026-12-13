@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import CookieBanner from '../components/ui/CookieBanner';
+import { isIndexable } from '../lib/siteRoutes';
 
 interface Props {
 	title: string;
@@ -14,14 +15,16 @@ interface Props {
 const {
 	title,
 	description = "Inteligencia Artificial que funciona porque la usamos cada día. De agente a agente.",
-	ogImage = "/images/og-home.png",
+	ogImage = "/images/og/og-home.png",
 	showSiteChrome = true,
 } = Astro.props;
 
 const pathname = Astro.url.pathname;
-const isFaq = pathname === '/faq';
-const isServicios = pathname === '/servicios' || pathname.startsWith('/servicios/');
-const isHome = pathname === '/';
+const isFaq = pathname.replace(/\/$/, '') === '/faq';
+const isServicios = pathname === '/servicios' || pathname === '/servicios/';
+const pageTitle = title.endsWith(' | TravelAgentIA') ? title : `${title} | TravelAgentIA`;
+const shareImage = new URL(ogImage, Astro.site ?? 'https://travelagentia.com');
+const noIndex = !isIndexable(pathname);
 const isPreview = import.meta.env.PUBLIC_PREVIEW === 'true';
 
 // Base schemas (always present)
@@ -151,22 +154,23 @@ const serviceSchema = isServicios ? [
 		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/webp" href="/favicon.webp" />
 		<meta name="generator" content={Astro.generator} />
-		<title>{title} | TravelAgentIA</title>
+		<title>{pageTitle}</title>
 
 		<!-- Open Graph / Twitter -->
-		<meta property="og:title" content={`${title} | TravelAgentIA`} />
+		<meta property="og:title" content={pageTitle} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
 		{!isPreview && <meta property="og:url" content={Astro.url} />}
-		<meta property="og:image" content={ogImage} />
+		<meta property="og:image" content={shareImage} />
 		{isPreview && <meta name="robots" content="noindex, nofollow, noarchive" />}
+		{!isPreview && noIndex && <meta name="robots" content="noindex, follow" />}
 		{!isPreview && <link rel="canonical" href={Astro.url} />}
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content={`${title} | TravelAgentIA`} />
+		<meta name="twitter:title" content={pageTitle} />
 		<meta name="twitter:description" content={description} />
-		<meta name="twitter:image" content={ogImage} />
+		<meta name="twitter:image" content={shareImage} />
 
 		<!-- JSON-LD — Base -->
 		<script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
@@ -187,9 +191,6 @@ const serviceSchema = isServicios ? [
 			<meta name="google-site-verification" content={import.meta.env.PUBLIC_GSC_VERIFICATION} />
 		)}
 
-		{import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN && (
-			<script is:inline defer data-domain={import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN} src="https://plausible.io/js/script.tagged-events.outbound-links.js"></script>
-		)}
 
 		<slot name="head" />
 	</head>
@@ -201,7 +202,9 @@ const serviceSchema = isServicios ? [
 		<CookieBanner client:load />
 
 		<script>
-			import { track } from '../lib/analytics';
+			import { startAnalytics, track } from '../lib/analytics';
+			startAnalytics(import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN);
+			document.addEventListener("travelagentia:sticky-bar-dismiss", () => track("sticky_bar_dismiss"));
 
 			document.addEventListener('click', (e) => {
 				const target = e.target as HTMLElement;

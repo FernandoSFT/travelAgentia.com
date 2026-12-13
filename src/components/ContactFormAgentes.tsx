@@ -1,3 +1,5 @@
+import { track } from '../lib/analytics';
+import { getLeadWebhook, isLeadAccepted, unavailableLeadMessage } from '../lib/leadWebhook';
 import React, { useState, useEffect } from 'react';
 import { Send, Loader2, CheckCircle, AlertCircle } from 'lucide-react';
 
@@ -21,6 +23,12 @@ export default function ContactFormAgentes() {
       setToast({ type: 'error', message: 'El envío está desactivado en las previews. Usa esta página solo para revisar el diseño.' });
       return;
     }
+    const webhook = getLeadWebhook(import.meta.env.PUBLIC_N8N_WEBHOOK);
+    if (!webhook) {
+      setToast({ type: 'error', message: unavailableLeadMessage });
+      return;
+    }
+
     setIsSubmitting(true);
     setToast(null);
 
@@ -49,18 +57,15 @@ export default function ContactFormAgentes() {
       utm_medium: utms.medium,
     };
 
-    // Plausible
-    // @ts-ignore
-    if (window.plausible) window.plausible('form_submit_agentes', { props: { necesidad } });
-
     try {
-      const res = await fetch(import.meta.env.PUBLIC_N8N_WEBHOOK || '', {
+      const res = await fetch(webhook, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
 
-      if (res.ok) {
+      if (isLeadAccepted(res)) {
+        track('form_submit_agentes', { necesidad });
         setToast({ type: 'success', message: '¡Mensaje enviado! Te contactaremos en menos de 24 horas.' });
         form.reset();
       } else {
@@ -122,7 +127,7 @@ export default function ContactFormAgentes() {
       <div className="flex items-start gap-3 mt-2">
         <input required type="checkbox" id="rgpd-agentes" name="rgpd" className="mt-1 w-5 h-5 accent-primary" />
         <label htmlFor="rgpd-agentes" className="text-sm text-gray-400 leading-tight">
-          Acepto la <a href="/privacidad" className="text-primary hover:underline">política de privacidad</a> y el tratamiento de mis datos. *
+          Acepto la <a href="/privacidad" className="text-primary underline underline-offset-2">política de privacidad</a> y el tratamiento de mis datos. *
         </label>
       </div>
 

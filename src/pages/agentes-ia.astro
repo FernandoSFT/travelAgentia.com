@@ -7,7 +7,7 @@ import { MessageSquare, Search, FileText, Bell } from 'lucide-react';
 <Layout
   title="Agentes de IA para Agencias de Viajes"
   description="Automatiza la atención al cliente, genera propuestas en minutos y no pierdas nunca más una venta por olvido. Agentes IA probados en agencias reales."
-  ogImage="/images/og/og-agentes-ia.png"
+  ogImage="/images/og/og-servicios.png"
 >
   <main>
     <!-- HERO -->
@@ -50,7 +50,7 @@ import { MessageSquare, Search, FileText, Bell } from 'lucide-react';
             { icon: Bell, title: 'Seguimiento comercial', desc: 'Revisa y redacta seguimientos automáticos cada lunes. 0 olvidos.' },
           ].map(f => (
             <div class="premium-card">
-              <f.icon class="w-8 h-8 text-gold-primary mb-4" />
+              <f.icon className="w-8 h-8 text-gold-primary mb-4" />
               <h3 class="text-lg mb-2 text-white">{f.title}</h3>
               <p class="text-sm text-text-muted">{f.desc}</p>
             </div>
@@ -103,7 +103,7 @@ import { MessageSquare, Search, FileText, Bell } from 'lucide-react';
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 opacity-60">
           {[1, 2, 3].map(i => (
             <div class="premium-card text-left">
-              <p class="text-sm text-text-muted italic mb-4">"Testimonio de ejemplo. Se cargarán automáticamente desde Notion."</p>
+              <p class="text-sm text-gray-300 italic mb-4">"Testimonio de ejemplo. Se cargarán automáticamente desde Notion."</p>
               <p class="text-xs text-gold-light font-bold">Agente de viajes</p>
             </div>
           ))}

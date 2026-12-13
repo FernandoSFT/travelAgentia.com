@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { getConsent, saveConsent, type CookieConsent } from './CookieBanner';
+import { getConsent, saveConsent, type CookieConsent } from '../../lib/cookieConsent';
 
 interface Props {
   calendarUrl: string;
@@ -69,9 +69,9 @@ export default function CalendarConsent({ calendarUrl, fallbackUrl, activationLa
         <p className="text-gray-400 text-sm mb-2">
           Para mostrar el calendario necesitamos cargar un servicio de Google LLC (EE.UU.), que puede establecer cookies y transferir datos fuera de la UE.
         </p>
-        <p className="text-gray-500 text-xs mb-6">
+        <p className="text-gray-300 text-xs mb-6">
           Al activarlo aceptas el uso de cookies funcionales de Google. Puedes retirar este consentimiento en cualquier momento desde la{' '}
-          <a href="/cookies" className="text-[#C9A84C] hover:underline">Política de Cookies</a>.
+          <a href="/cookies" className="text-[#C9A84C] underline">Política de Cookies</a>.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <button

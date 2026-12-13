@@ -41,17 +41,17 @@ const UTM_BOTTOM = '?utm_source=travelagentia&utm_medium=bottom_cta&utm_campaign
       <div class="container-custom">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div class="premium-card text-center">
-            <Users class="w-10 h-10 text-gold-primary mx-auto mb-4" />
+            <Users className="w-10 h-10 text-gold-primary mx-auto mb-4" />
             <h3 class="text-xl mb-2 text-white">Comunidad activa</h3>
             <p class="text-sm text-text-muted">Más de 70 agentes de viajes compartiendo casos reales, dudas del día a día y soluciones probadas. No estás solo.</p>
           </div>
           <div class="premium-card text-center">
-            <GraduationCap class="w-10 h-10 text-gold-primary mx-auto mb-4" />
+            <GraduationCap className="w-10 h-10 text-gold-primary mx-auto mb-4" />
             <h3 class="text-xl mb-2 text-white">Formación práctica</h3>
             <p class="text-sm text-text-muted">Sesiones en vivo semanales, videoteca de tutoriales y biblioteca de prompts especializados para agencias.</p>
           </div>
           <div class="premium-card text-center">
-            <Handshake class="w-10 h-10 text-gold-primary mx-auto mb-4" />
+            <Handshake className="w-10 h-10 text-gold-primary mx-auto mb-4" />
             <h3 class="text-xl mb-2 text-white">Networking profesional</h3>
             <p class="text-sm text-text-muted">Conecta con otros agentes que están en tu misma situación.</p>
           </div>
@@ -74,7 +74,7 @@ const UTM_BOTTOM = '?utm_source=travelagentia&utm_medium=bottom_cta&utm_campaign
             { icon: Download, title: 'Recursos descargables', desc: 'Plantillas, checklists y guías prácticas' },
           ].map(item => (
             <div class="premium-card">
-              <item.icon class="w-8 h-8 text-gold-primary mb-4" />
+              <item.icon className="w-8 h-8 text-gold-primary mb-4" />
               <h3 class="text-lg mb-2 text-white">{item.title}</h3>
               <p class="text-sm text-text-muted">{item.desc}</p>
             </div>
@@ -93,7 +93,7 @@ const UTM_BOTTOM = '?utm_source=travelagentia&utm_medium=bottom_cta&utm_campaign
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 opacity-60">
           {[1, 2, 3].map(i => (
             <div class="premium-card text-left">
-              <p class="text-sm text-text-muted italic mb-4">"Testimonio de ejemplo. Se cargarán automáticamente desde Notion cuando se añadan entradas con Fuente = Comunidad."</p>
+              <p class="text-sm text-gray-300 italic mb-4">"Testimonio de ejemplo. Se cargarán automáticamente desde Notion cuando se añadan entradas con Fuente = Comunidad."</p>
               <p class="text-xs text-gold-light font-bold">Agente de viajes</p>
             </div>
           ))}

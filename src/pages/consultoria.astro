@@ -25,7 +25,7 @@ import { Monitor, Check, Clock, Users, Zap, MessageSquare, ArrowRight } from 'lu
             Te acompaño en el proceso. Tú haces el trabajo; yo aseguro que se haga bien.
           </p>
           <div class="flex items-center gap-3 text-gold-primary text-lg font-jetbrains">
-            <Clock class="w-5 h-5" />
+            <Clock className="w-5 h-5" />
             <span>150€ / hora</span>
           </div>
         </div>
@@ -52,7 +52,7 @@ import { Monitor, Check, Clock, Users, Zap, MessageSquare, ArrowRight } from 'lu
             </p>
 
             <a href="/reservar" class="btn-primary inline-flex items-center gap-2">
-              PEDIR SESIÓN <ArrowRight class="w-4 h-4" />
+              PEDIR SESIÓN <ArrowRight className="w-4 h-4" />
             </a>
           </div>
 
@@ -65,7 +65,7 @@ import { Monitor, Check, Clock, Users, Zap, MessageSquare, ArrowRight } from 'lu
               { icon: MessageSquare, title: 'Sin dependencia', desc: 'Mi objetivo es que cada vez me necesites menos. Te doy las claves para que sigas solo.' },
             ].map(item => (
               <div class="premium-card flex gap-4 items-start">
-                <item.icon class="w-6 h-6 text-gold-primary shrink-0 mt-1" />
+                <item.icon className="w-6 h-6 text-gold-primary shrink-0 mt-1" />
                 <div>
                   <h4 class="text-white font-playfair mb-1">{item.title}</h4>
                   <p class="text-sm text-text-muted">{item.desc}</p>

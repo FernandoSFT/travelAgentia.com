@@ -1,3 +1,4 @@
+import { getLeadWebhook, isLeadAccepted, unavailableLeadMessage } from '../lib/leadWebhook';
 import { useRef, useState, type SubmitEvent } from 'react';
 import { AlertCircle, CheckCircle2, Loader2, Send } from 'lucide-react';
 
@@ -60,12 +61,11 @@ export default function CourseLeadForm({
       return;
     }
 
-    const webhook = import.meta.env.PUBLIC_N8N_COURSE_WEBHOOK;
+    const webhook = getLeadWebhook(import.meta.env.PUBLIC_N8N_COURSE_WEBHOOK);
     if (!webhook) {
       setStatus({
         type: 'error',
-        message:
-          'El formulario no está disponible temporalmente. Inténtalo de nuevo más tarde o utiliza los canales de contacto de la web.',
+        message: unavailableLeadMessage,
       });
       return;
     }
@@ -107,7 +107,7 @@ export default function CourseLeadForm({
         signal: controller.signal,
       });
 
-      if (!response.ok) throw new Error('Webhook response was not successful');
+      if (!isLeadAccepted(response)) throw new Error('Webhook response was not successful');
 
       form.reset();
       setStatus({

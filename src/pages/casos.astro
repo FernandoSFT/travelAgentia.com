@@ -4,7 +4,7 @@ import DynamicBackground from '../components/ui/DynamicBackground.astro';
 import { Mail, FileText, Zap, BarChart3, Check } from 'lucide-react';
 ---
 
-<Layout title="Casos Reales de Éxito | TravelAgentIA">
+<Layout title="Casos Reales de Éxito | TravelAgentIA" description="Casos de IA en agencias de viajes, desde la apertura de expedientes hasta el seguimiento de presupuestos.">
   <main class="pt-32 pb-20">
     <!-- HERO -->
     <section class="relative pb-20 overflow-hidden">
@@ -53,18 +53,18 @@ import { Mail, FileText, Zap, BarChart3, Check } from 'lucide-react';
           <div class="premium-card lg:p-12">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div>
-                <c.icon class="w-16 h-16 text-gold-primary mb-8" />
+                <c.icon className="w-16 h-16 text-gold-primary mb-8" />
                 <h2 class="text-3xl mb-6 text-white font-playfair">{c.title}</h2>
                 <p class="text-text-muted text-lg mb-8">{c.desc}</p>
                 <div class="flex items-center gap-3 text-gold-light font-bold">
-                  <Check class="w-6 h-6" />
+                  <Check className="w-6 h-6" />
                   <span>{c.result}</span>
                 </div>
               </div>
               <div class="glass p-8 space-y-6">
                 <div>
                   <span class="text-[10px] text-text-muted uppercase tracking-widest block mb-2">Estado Anterior (Tradicional)</span>
-                  <p class="text-red-400/80 italic">"{c.before}"</p>
+                  <p class="text-red-300 italic">"{c.before}"</p>
                 </div>
                 <div class="pt-6 border-t border-white/5">
                   <span class="text-[10px] text-gold-primary uppercase tracking-widest block mb-2">Con TravelAgentIA</span>
@@ -74,7 +74,6 @@ import { Mail, FileText, Zap, BarChart3, Check } from 'lucide-react';
             </div>
           </div>
         ))}
-      </div>
 
       <section class="mt-32 glass p-12 text-center rounded-3xl border-gold-primary/20">
         <h2 class="text-3xl md:text-4xl mb-6 text-white font-playfair">¿Quieres resultados similares?</h2>

@@ -1,27 +1,26 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { getProyectos, getSecciones } from '../lib/notion';
-import { marked } from 'marked';
+import { sanitizeMarkdown } from '../lib/sanitize';
 
 const proyectos = await getProyectos();
 const secciones = await getSecciones();
 const hero = secciones.find(s => s.Página === "Casos" && s.Slug.includes("hero"));
 ---
 
-<Layout title={hero?.Título || "Casos de Éxito"}>
+<Layout title={hero?.Título || "Casos de Éxito"} description="Proyectos de automatización e inteligencia artificial aplicados en agencias de viajes.">
 	<main class="min-h-screen pt-32 pb-20 bg-background relative">
-		<div class="absolute inset-0 bg-[url('/noise.png')] opacity-5 pointer-events-none"></div>
 		
 		<div class="container mx-auto px-4 relative z-10 max-w-6xl">
-			{hero && (
+			{hero ? (
 				<div class="text-center mb-20 max-w-4xl mx-auto">
 					<span class="font-jetbrains text-primary text-sm uppercase tracking-widest mb-4 block">
 						{hero.Subtítulo || "PORTFOLIO"}
 					</span>
 					<h1 class="text-4xl md:text-6xl mb-6 text-gradient font-playfair">{hero.Título}</h1>
-					<div class="text-xl text-gray-300" set:html={marked.parse(hero.Cuerpo || "")} />
+					<div class="text-xl text-gray-300" set:html={sanitizeMarkdown(hero.Cuerpo || "")} />
 				</div>
-			)}
+			) : <h1 class="text-4xl md:text-6xl mb-12 text-gradient font-playfair">Casos de éxito</h1>}
 
 			<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
 				{proyectos.map((proyecto) => (

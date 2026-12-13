@@ -3,7 +3,7 @@
 ## Proyecto
 
 Web de TravelAgentIA: `https://github.com/FernandoSFT/travelAgentia.com`
-Stack: **Astro 4** (SSG) + **React islands** + **Tailwind CSS** + **Notion CMS**
+Stack: **Astro 7** (SSG) + **React islands** + **Tailwind CSS** + **Notion CMS**
 
 ## Normas para agentes
 

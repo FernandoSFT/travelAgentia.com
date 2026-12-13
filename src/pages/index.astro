@@ -1,4 +1,5 @@
 ---
+import { januaryProgramme } from '../lib/siteRoutes';
 import Layout from '../layouts/Layout.astro';
 import FAQAccordion from '../components/FAQAccordion';
 import ContactoForm from '../components/ContactoForm';
@@ -8,7 +9,7 @@ import { Users, Compass, Key, Check, Clock, Bot, BookOpen, Layers, Mail, FileTex
 // Hardcoded content from briefing for reliability
 ---
 
-<Layout title="Consultoría de IA para Agencias de Viajes" ogImage="/images/og/og-home.png">
+<Layout title="Consultoría de IA para Agencias de Viajes" description="Consultoría, formación y automatización con inteligencia artificial para agencias de viajes, con Fernando Córdoba." ogImage="/images/og/og-home.png">
   <main>
     <!-- SECCIÓN 1: HERO -->
     <section class="relative min-h-[95vh] flex items-center justify-center overflow-hidden pt-20">
@@ -56,6 +57,7 @@ import { Users, Compass, Key, Check, Clock, Bot, BookOpen, Layers, Mail, FileTex
           </div>
         </div>
       </div>
+      <div class="container-custom relative z-10 pb-8 text-center"><a href={januaryProgramme} class="text-gold-light font-semibold underline underline-offset-4">2.º Programa de Implementación de IA · Enero 2027</a></div>
     </section>
 
     <!-- SECCIÓN 2: EL PROBLEMA -->
@@ -78,7 +80,7 @@ import { Users, Compass, Key, Check, Clock, Bot, BookOpen, Layers, Mail, FileTex
               { icon: Layers, title: 'Cada herramienta nueva es un mundo aparte', desc: 'ChatGPT por aquí, Notion por allá… Nada está conectado y acabas duplicando trabajo.' }
             ].map((p, i) => (
               <div class="premium-card group hover:-translate-y-1 transition-all">
-                <p.icon class="w-8 h-8 text-gold-primary mb-6 group-hover:scale-110 transition-transform" />
+                <p.icon className="w-8 h-8 text-gold-primary mb-6 group-hover:scale-110 transition-transform" />
                 <h3 class="text-xl mb-4 text-white font-playfair">{p.title}</h3>
                 <p class="text-sm text-text-muted leading-relaxed">{p.desc}</p>
               </div>
@@ -101,7 +103,7 @@ import { Users, Compass, Key, Check, Clock, Bot, BookOpen, Layers, Mail, FileTex
                 <div class="mt-8 text-xs font-jetbrains text-text-muted uppercase tracking-widest">Fernando Córdoba · Safe Tour</div>
               </div>
               <!-- Fallback to placeholder if image not found -->
-              <img src="/images/fernando-elegante.jpg" alt="Fernando Córdoba" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500" onload="this.classList.remove('opacity-0')"/>
+              <img src="/images/fernando-960.webp" alt="Fernando Córdoba" class="absolute inset-0 w-full h-full object-cover" loading="lazy"/>
             </div>
           </div>
           
@@ -125,7 +127,7 @@ import { Users, Compass, Key, Check, Clock, Bot, BookOpen, Layers, Mail, FileTex
                 { icon: Wrench, text: 'Experto en Notion y n8n' }
               ].map(c => (
                 <div class="flex items-center gap-3">
-                  <c.icon class="w-5 h-5 text-gold-primary shrink-0" />
+                  <c.icon className="w-5 h-5 text-gold-primary shrink-0" />
                   <span class="text-sm text-text-main">{c.text}</span>
                 </div>
               ))}
@@ -194,14 +196,14 @@ import { Users, Compass, Key, Check, Clock, Bot, BookOpen, Layers, Mail, FileTex
           <!-- Curso ChatGPT -->
           <div class="premium-card border-gold-primary/50 relative flex flex-col">
             <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gold-primary text-bg-dark text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">🆕 NUEVO</div>
-            <GraduationCap class="w-12 h-12 text-gold-primary mb-6" />
+            <GraduationCap className="w-12 h-12 text-gold-primary mb-6" />
             <h3 class="text-2xl mb-2 text-white font-playfair">Curso ChatGPT para Agencias</h3>
             <p class="text-gold-light text-sm mb-6">Formación práctica para usar ChatGPT en tu día a día</p>
             <p class="text-sm text-text-muted mb-8 flex-grow">Curso pensado al 100% para agencias de viajes. Aprende a crear prompts, automatizar expedientes y montar tus primeros agentes paso a paso.</p>
             <ul class="space-y-3 mb-10">
               {['Aplicado a expedientes reales', 'Sin teoría genérica de IA', 'Acceso a prompts y plantillas', 'Para equipos no técnicos'].map(item => (
                 <li class="flex items-start gap-2 text-sm text-text-main">
-                  <Check class="w-4 h-4 text-gold-primary mt-0.5 shrink-0" />
+                  <Check className="w-4 h-4 text-gold-primary mt-0.5 shrink-0" />
                   {item}
                 </li>
               ))}
@@ -211,14 +213,14 @@ import { Users, Compass, Key, Check, Clock, Bot, BookOpen, Layers, Mail, FileTex
 
           <!-- Comunidad -->
           <div class="premium-card flex flex-col">
-            <Users class="w-12 h-12 text-gold-primary mb-6" />
+            <Users className="w-12 h-12 text-gold-primary mb-6" />
             <h3 class="text-2xl mb-2 text-white font-playfair">Comunidad IA</h3>
             <p class="text-gold-light text-sm mb-6">Aprende, comparte, avanza con otros agentes</p>
             <p class="text-sm text-text-muted mb-8 flex-grow">El punto de entrada. Un espacio vivo donde se comparten casos reales, herramientas probadas y soporte entre profesionales.</p>
             <ul class="space-y-3 mb-10">
               {['Sesiones en vivo semanales', 'Biblioteca de BecarIAs', 'Prompts probados', 'Recursos descargables'].map(item => (
                 <li class="flex items-start gap-2 text-sm text-text-main">
-                  <Check class="w-4 h-4 text-gold-primary mt-0.5 shrink-0" />
+                  <Check className="w-4 h-4 text-gold-primary mt-0.5 shrink-0" />
                   {item}
                 </li>
               ))}
@@ -229,14 +231,14 @@ import { Users, Compass, Key, Check, Clock, Bot, BookOpen, Layers, Mail, FileTex
           <!-- Agentes IA -->
           <div class="premium-card border-gold-primary/50 relative flex flex-col">
             <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gold-primary text-bg-dark text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">🆕 NUEVO</div>
-            <Bot class="w-12 h-12 text-gold-primary mb-6" />
+            <Bot className="w-12 h-12 text-gold-primary mb-6" />
             <h3 class="text-2xl mb-2 text-white font-playfair">Agentes IA</h3>
             <p class="text-gold-light text-sm mb-6">Automatización inteligente para tu agencia</p>
             <p class="text-sm text-text-muted mb-8 flex-grow">Atención 24/7, propuestas automáticas, seguimiento comercial. Un agente IA que trabaja para tu agencia.</p>
             <ul class="space-y-3 mb-10">
               {['Atención al cliente 24/7', 'Propuestas en minutos', 'Seguimiento automático', 'Demo interactiva'].map(item => (
                 <li class="flex items-start gap-2 text-sm text-text-main">
-                  <Check class="w-4 h-4 text-gold-primary mt-0.5 shrink-0" />
+                  <Check className="w-4 h-4 text-gold-primary mt-0.5 shrink-0" />
                   {item}
                 </li>
               ))}
@@ -246,14 +248,14 @@ import { Users, Compass, Key, Check, Clock, Bot, BookOpen, Layers, Mail, FileTex
 
           <!-- Consultoría -->
           <div class="premium-card flex flex-col">
-            <Compass class="w-12 h-12 text-gold-primary mb-6" />
+            <Compass className="w-12 h-12 text-gold-primary mb-6" />
             <h3 class="text-2xl mb-2 text-white font-playfair">Consultoría "Hazlo Conmigo"</h3>
             <p class="text-gold-light text-sm mb-6">Implementación personalizada con acompañamiento</p>
             <p class="text-sm text-text-muted mb-8 flex-grow">Trabajamos juntos, uno a uno. Yo diseño la solución, tú aprendes a manejarla. Al final, tienes un sistema propio que controlas.</p>
             <ul class="space-y-3 mb-10">
               {['Diagnóstico de procesos', 'Hoja de ruta personalizada', 'Sesiones 1:1 guiadas', 'Configuración de Notion y n8n'].map(item => (
                 <li class="flex items-start gap-2 text-sm text-text-main">
-                  <Check class="w-4 h-4 text-gold-primary mt-0.5 shrink-0" />
+                  <Check className="w-4 h-4 text-gold-primary mt-0.5 shrink-0" />
                   {item}
                 </li>
               ))}
@@ -263,14 +265,14 @@ import { Users, Compass, Key, Check, Clock, Bot, BookOpen, Layers, Mail, FileTex
 
           <!-- Llaves en mano -->
           <div class="premium-card flex flex-col">
-            <Key class="w-12 h-12 text-gold-primary mb-6" />
+            <Key className="w-12 h-12 text-gold-primary mb-6" />
             <h3 class="text-2xl mb-2 text-white font-playfair">"Lo Hacemos por Ti"</h3>
             <p class="text-gold-light text-sm mb-6">Tú delegas, nosotros construimos</p>
             <p class="text-sm text-text-muted mb-8 flex-grow">Nos encargamos de todo: análisis, diseño, implementación y puesta en marcha de tu ecosistema de IA completo.</p>
             <ul class="space-y-3 mb-10">
               {['Auditoría de procesos', 'Workspace Notion PRO', 'Agentes IA especializados', 'Soporte post-implementación'].map(item => (
                 <li class="flex items-start gap-2 text-sm text-text-main">
-                  <Check class="w-4 h-4 text-gold-primary mt-0.5 shrink-0" />
+                  <Check className="w-4 h-4 text-gold-primary mt-0.5 shrink-0" />
                   {item}
                 </li>
               ))}
@@ -300,7 +302,7 @@ import { Users, Compass, Key, Check, Clock, Bot, BookOpen, Layers, Mail, FileTex
             <div class="glass group hover:border-gold-primary/50 transition-colors">
               <div class="flex items-start gap-6">
                 <div class="w-12 h-12 rounded-lg bg-gold-primary/10 flex items-center justify-center shrink-0">
-                  <c.icon class="w-6 h-6 text-gold-primary" />
+                  <c.icon className="w-6 h-6 text-gold-primary" />
                 </div>
                 <div>
                   <h3 class="text-xl mb-4 text-white font-playfair">{c.title}</h3>
@@ -394,15 +396,15 @@ import { Users, Compass, Key, Check, Clock, Bot, BookOpen, Layers, Mail, FileTex
                 <h3 class="text-xl mb-6 text-gold-light">Datos de contacto</h3>
                 <div class="space-y-4">
                   <div class="flex items-center gap-4">
-                    <Mail class="w-5 h-5 text-gold-primary" />
+                    <Mail className="w-5 h-5 text-gold-primary" />
                     <a href="mailto:automatiza2@automatiza2.com" class="text-text-main hover:text-gold-primary transition-colors">automatiza2@automatiza2.com</a>
                   </div>
                   <div class="flex items-center gap-4">
-                    <Phone class="w-5 h-5 text-gold-primary" />
+                    <Phone className="w-5 h-5 text-gold-primary" />
                     <a href="tel:+34717717266" class="text-text-main hover:text-gold-primary transition-colors">+34 717 717 266</a>
                   </div>
                   <div class="flex items-center gap-4">
-                    <Globe class="w-5 h-5 text-gold-primary" />
+                    <Globe className="w-5 h-5 text-gold-primary" />
                     <a href="https://travelagentia.com" class="text-text-main hover:text-gold-primary transition-colors">travelagentia.com</a>
                   </div>
                 </div>
@@ -473,8 +475,7 @@ import { Users, Compass, Key, Check, Clock, Bot, BookOpen, Layers, Mail, FileTex
       dismissBtn?.addEventListener('click', () => {
         bar?.classList.add('translate-y-full');
         localStorage.setItem('community_banner_dismissed', String(Date.now()));
-        // @ts-ignore
-        if (window.plausible) window.plausible('sticky_bar_dismiss');
+          document.dispatchEvent(new CustomEvent('travelagentia:sticky-bar-dismiss'));
         setTimeout(() => bar?.remove(), 300);
       });
     })();

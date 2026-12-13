@@ -1,21 +1,23 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { getSecciones } from '../lib/notion';
-import { marked } from 'marked';
+import { sanitizeMarkdown } from '../lib/sanitize';
 
 const secciones = await getSecciones();
-const data = secciones.find(s => s.Slug === "legal-aviso" || s.Página === "Legal");
+const data = secciones.find(s => s.Slug === "legal-aviso") ??
+  secciones.find(s => s.Página === "Legal" && s.Cuerpo?.trim());
+const canUseFixtures = process.env.NOTION_MOCK === "true" || import.meta.env.DEV || import.meta.env.PUBLIC_PREVIEW === "true";
+if (!data?.Cuerpo?.trim() && !canUseFixtures) throw new Error("Falta el aviso legal en Notion.");
 ---
 
-<Layout title={data?.Título || "Aviso Legal"}>
+<Layout title={data?.Título || "Aviso Legal"} description="Información legal sobre la titularidad y el uso de TravelAgentIA.">
 	<main class="min-h-screen pt-32 pb-20 bg-background relative">
-		<div class="absolute inset-0 bg-[url('/noise.png')] opacity-5 pointer-events-none"></div>
 		
 		<div class="container mx-auto px-4 relative z-10 max-w-3xl">
 			<h1 class="text-4xl md:text-5xl mb-12 text-gradient font-playfair">{data?.Título || "Aviso Legal"}</h1>
-			{data?.Cuerpo && (
-				<div class="prose prose-invert prose-p:text-gray-300 prose-headings:text-primary max-w-none prose-a:text-primaryHover" set:html={marked.parse(data.Cuerpo)} />
-			)}
+			{data?.Cuerpo ? (
+				<div class="prose prose-invert prose-p:text-gray-300 prose-headings:text-primary max-w-none prose-a:text-primaryHover" set:html={sanitizeMarkdown(data.Cuerpo)} />
+			) : <p class="text-text-muted">El contenido legal se carga desde Notion en la versión publicada.</p>}
 		</div>
 	</main>
 </Layout>

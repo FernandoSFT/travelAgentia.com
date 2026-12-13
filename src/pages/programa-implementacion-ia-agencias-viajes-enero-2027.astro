@@ -1,11 +1,13 @@
 ---
+import CookiePreferencesButton from '../components/CookiePreferencesButton.astro';
 import CourseLeadForm from '../components/CourseLeadForm';
 import CoursePresentationVideo from '../components/CoursePresentationVideo.astro';
 import Layout from '../layouts/Layout.astro';
+import { januaryProgramme } from '../lib/siteRoutes';
 
 const title = '2.º Programa de Implementación de IA para Agencias de Viajes';
 const courseName = `${title} · Enero 2027`;
-const leadSource = 'travelagentia.com/programa-implementacion-ia-agencias-viajes-enero-2027';
+const leadSource = `travelagentia.com${januaryProgramme.slice(0, -1)}`;
 const leadOptions = [
   'Enero 2027 · Consultar disponibilidad',
   'Enero 2027 · Más información',
@@ -43,12 +45,12 @@ const formatSession = (date: string) => sessionDate.format(new Date(date));
             <h1 id="titulo">2.º Programa de Implementación de IA <span>para Agencias de Viajes</span></h1>
             <p class="byline">Creado e impartido por Fernando Córdoba<span>Agente de viajes en activo y consultor de IA</span></p>
             <p class="hero-copy">Ocho semanas para incorporar la IA al trabajo diario de tu agencia, con sesiones en directo y acompañamiento individual para avanzar sobre tus propios casos.</p>
-            <div class="actions"><a class="button" href="#plazas">Ver tarifas y plazas</a><a class="text-link" href="#programa">Ver el programa</a><a class="text-link" href="#alcance">Qué incluye y qué no</a></div>
+            <div class="actions"><a class="button" href="#plazas">Ver precio y plazas</a><a class="text-link" href="#programa">Ver el programa</a><a class="text-link" href="#alcance">Qué incluye y qué no</a></div>
             <p class="dates">Sesiones en directo · 13 de enero – 5 de marzo de 2027</p>
             <p class="session-hours">Miércoles y viernes de 17:00 a 19:00 · Hora peninsular española</p>
           </div>
           <figure class="portrait">
-            <img src="/images/fernando-elegante.jpg" width="864" height="1184" alt="Retrato de Fernando Córdoba">
+            <img src="/images/fernando-480.webp" srcset="/images/fernando-480.webp 480w, /images/fernando-960.webp 960w" sizes="(max-width: 670px) calc(100vw - 2rem), (max-width: 900px) 40vw, 456px" width="864" height="1184" alt="Retrato de Fernando Córdoba">
             <figcaption><strong>Fernando Córdoba</strong>SAFE TOUR · TravelAgentIA</figcaption>
           </figure>
         </div>
@@ -151,7 +153,7 @@ const formatSession = (date: string) => sessionDate.format(new Date(date));
       </section>
       <section class="pricing section" id="plazas" aria-labelledby="tarifas">
         <div class="wrap">
-          <div class="section-title"><h2 id="tarifas">Tarifas e inscripción</h2><p>12 plazas en total, con un participante por agencia. Inscripción prevista del 4 al 8 de enero de 2027 o hasta completar el cupo.</p></div>
+          <div class="section-title"><h2 id="tarifas">Precio e inscripción</h2><p>12 plazas en total, con un participante por agencia. Inscripción prevista del 4 al 8 de enero de 2027 o hasta completar el cupo.</p></div>
           <div class="prices">
             <article class="price-card"><h3>Edición enero 2027</h3><div class="amount">749 <small>€</small></div><p class="tax">IVA incluido · Pago único por agencia</p><p class="terms">Una plaza con acceso a las sesiones, las consultorías y el material del programa.</p><a class="button" href="#contacto">Consultar disponibilidad</a></article>
           </div>
@@ -170,7 +172,7 @@ const formatSession = (date: string) => sessionDate.format(new Date(date));
         </div>
       </section>
     </main>
-    <footer class="footer"><div class="wrap"><a class="brand" href="#inicio">TravelAgentIA</a><a href="/">Visitar TravelAgentIA</a></div></footer>
+    <footer class="footer"><div class="wrap"><a class="brand" href="#inicio">TravelAgentIA</a><a href="/">Visitar TravelAgentIA</a><a href="/privacidad/">Privacidad</a><a href="/cookies/">Política de cookies</a><CookiePreferencesButton class="text-link" /></div></footer>
   </div>
 </Layout>
 

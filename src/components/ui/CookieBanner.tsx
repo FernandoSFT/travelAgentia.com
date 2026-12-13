@@ -1,45 +1,6 @@
 import { useState, useEffect } from 'react';
 
-const CONSENT_KEY = 'cookie-consent';
-const CONSENT_VERSION = 1;
-const CONSENT_TTL_MS = 24 * 30 * 24 * 60 * 60 * 1000; // 24 months
-
-export interface CookieConsent {
-  version: number;
-  timestamp: number;
-  analytics: boolean;
-  functional: boolean;
-}
-
-function loadConsent(): CookieConsent | null {
-  try {
-    const raw = localStorage.getItem(CONSENT_KEY);
-    if (!raw) return null;
-    const parsed: CookieConsent = JSON.parse(raw);
-    if (parsed.version !== CONSENT_VERSION) return null;
-    if (Date.now() - parsed.timestamp > CONSENT_TTL_MS) return null;
-    return parsed;
-  } catch {
-    return null;
-  }
-}
-
-export function saveConsent(analytics: boolean, functional: boolean): CookieConsent {
-  const consent: CookieConsent = {
-    version: CONSENT_VERSION,
-    timestamp: Date.now(),
-    analytics,
-    functional,
-  };
-  localStorage.setItem(CONSENT_KEY, JSON.stringify(consent));
-  window.dispatchEvent(new CustomEvent('cookieConsentChange', { detail: consent }));
-  return consent;
-}
-
-export function getConsent(): CookieConsent | null {
-  if (typeof window === 'undefined') return null;
-  return loadConsent();
-}
+import { getConsent, saveConsent } from '../../lib/cookieConsent';
 
 export default function CookieBanner() {
   const [visible, setVisible] = useState(false);
@@ -48,12 +9,15 @@ export default function CookieBanner() {
   const [functionalOn, setFunctionalOn] = useState(false);
 
   useEffect(() => {
-    const existing = loadConsent();
+    const existing = getConsent();
     if (!existing) {
       setVisible(true);
     }
 
     const openPreferences = () => {
+      const current = getConsent();
+      setAnalyticsOn(current?.analytics ?? false);
+      setFunctionalOn(current?.functional ?? false);
       setShowPanel(true);
       setVisible(true);
     };
@@ -115,7 +79,7 @@ export default function CookieBanner() {
                   <p className="text-white text-sm font-medium">Esenciales</p>
                   <p className="text-gray-400 text-xs mt-0.5">Guardan tus preferencias de cookies. Siempre activas.</p>
                 </div>
-                <span className="shrink-0 text-xs text-gray-500 mt-0.5 font-medium">Siempre activas</span>
+                <span className="shrink-0 text-xs text-gray-300 mt-0.5 font-medium">Siempre activas</span>
               </div>
 
               {/* Analíticas */}
@@ -127,7 +91,9 @@ export default function CookieBanner() {
                   </p>
                 </div>
                 <button
+                  type="button"
                   role="switch"
+                  aria-label="Analíticas"
                   aria-checked={analyticsOn}
                   onClick={() => setAnalyticsOn(v => !v)}
                   className={`shrink-0 relative w-10 h-6 rounded-full transition-colors ${analyticsOn ? 'bg-[#C9A84C]' : 'bg-white/20'}`}
@@ -139,13 +105,15 @@ export default function CookieBanner() {
               {/* Funcionales */}
               <div className="flex items-start justify-between gap-4 py-3">
                 <div>
-                  <p className="text-white text-sm font-medium">Funcionales (Google Calendar)</p>
+                  <p className="text-white text-sm font-medium">Funcionales (Google Calendar y YouTube)</p>
                   <p className="text-gray-400 text-xs mt-0.5">
-                    Necesarias para mostrar el calendario de reservas. Google LLC puede establecer cookies y procesar datos en EE.UU.
+                    Permiten cargar el calendario y los vídeos integrados. Google LLC puede establecer cookies y procesar datos en EE.UU.
                   </p>
                 </div>
                 <button
+                  type="button"
                   role="switch"
+                  aria-label="Funcionales"
                   aria-checked={functionalOn}
                   onClick={() => setFunctionalOn(v => !v)}
                   className={`shrink-0 relative w-10 h-6 rounded-full transition-colors ${functionalOn ? 'bg-[#C9A84C]' : 'bg-white/20'}`}
@@ -176,8 +144,8 @@ export default function CookieBanner() {
         {!showPanel && (
           <div className="bg-[#1a1a1a] border border-white/10 rounded-xl p-4 shadow-2xl">
             <p className="text-sm text-gray-300 mb-4">
-              Usamos cookies propias esenciales y servicios de terceros (Google Calendar). Puedes aceptar todo, continuar solo con las esenciales o personalizar tus preferencias.{' '}
-              <a href="/cookies" className="text-[#C9A84C] hover:underline">Política de Cookies</a>
+              Usamos cookies propias esenciales y servicios de terceros (Google Calendar y YouTube). Puedes aceptar todo, continuar solo con las esenciales o personalizar tus preferencias.{' '}
+              <a href="/cookies" className="text-[#C9A84C] underline">Política de Cookies</a>
             </p>
             <div className="flex flex-col sm:flex-row gap-2">
               <button

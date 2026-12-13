@@ -7,9 +7,8 @@ const secciones = await getSecciones();
 const contactoData = secciones.find(s => s.Página === "Contacto" && s.Slug === "contacto-intro");
 ---
 
-<Layout title="Contacto">
+<Layout title="Contacto" description="Habla con Fernando Córdoba sobre formación, consultoría o automatización con IA para tu agencia de viajes.">
 	<main class="min-h-screen pt-32 pb-20 bg-background relative">
-		<div class="absolute inset-0 bg-[url('/noise.png')] opacity-5 pointer-events-none"></div>
 		
 		<div class="container mx-auto px-4 relative z-10 max-w-4xl">
 			{contactoData ? (

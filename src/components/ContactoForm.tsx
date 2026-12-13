@@ -1,3 +1,4 @@
+import { getLeadWebhook, isLeadAccepted, unavailableLeadMessage } from '../lib/leadWebhook';
 import React, { useState, useEffect } from 'react';
 
 export default function ContactoForm() {
@@ -25,6 +26,12 @@ export default function ContactoForm() {
       setError('El envío está desactivado en las previews. Usa esta página solo para revisar el diseño.');
       return;
     }
+    const webhook = getLeadWebhook(import.meta.env.PUBLIC_N8N_WEBHOOK);
+    if (!webhook) {
+      setError(unavailableLeadMessage);
+      return;
+    }
+
     setIsSubmitting(true);
     setError(null);
 
@@ -52,7 +59,7 @@ export default function ContactoForm() {
     };
 
     try {
-      const res = await fetch(import.meta.env.PUBLIC_N8N_WEBHOOK || '', {
+      const res = await fetch(webhook, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -60,7 +67,7 @@ export default function ContactoForm() {
         body: JSON.stringify(data),
       });
 
-      if (res.ok) {
+      if (isLeadAccepted(res)) {
         window.location.href = '/gracias';
       } else {
         setError('Ocurrió un error al enviar el formulario. Por favor, inténtalo de nuevo.');
@@ -111,11 +118,11 @@ export default function ContactoForm() {
       <div className="flex items-start gap-3 mt-4">
         <input required type="checkbox" id="rgpd" name="rgpd" className="mt-1 w-5 h-5 accent-primary" />
         <label htmlFor="rgpd" className="text-sm text-gray-400 leading-tight">
-          Acepto la <a href="/privacidad" className="text-primary hover:underline">política de privacidad</a> y el tratamiento de mis datos personales para gestionar esta solicitud. *
+          Acepto la <a href="/privacidad" className="text-primary underline underline-offset-2">política de privacidad</a> y el tratamiento de mis datos personales para gestionar esta solicitud. *
         </label>
       </div>
 
-      {error && <div className="text-red-400 text-sm bg-red-400/10 p-3 rounded">{error}</div>}
+      {error && <div role="alert" className="text-red-400 text-sm bg-red-400/10 p-3 rounded">{error}</div>}
 
       <button 
         type="submit" 

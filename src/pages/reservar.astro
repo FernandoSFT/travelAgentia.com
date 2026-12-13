@@ -9,7 +9,7 @@ const nativeBooking = import.meta.env.PUBLIC_NATIVE_BOOKING === 'true' && import
 const calendarUrl = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2voXjEdtOEf2nO2doSLUvF0pt1P6H7d9YxFfdmA3ot9cMo2B7Zi4zgQea1jum0jPQfww6YDbzv?gv=true';
 ---
 
-<Layout title="Reserva tu Consultoría IA GRATUITA (60 min) | TravelAgentIA">
+<Layout title="Reserva tu Consultoría IA GRATUITA (60 min) | TravelAgentIA" description="Reserva una primera sesión gratuita de 60 minutos para analizar cómo aplicar IA al trabajo de tu agencia.">
   <main class="pt-32 pb-20">
     <!-- HERO -->
     <section class="relative pb-16 overflow-hidden">
@@ -31,21 +31,21 @@ const calendarUrl = 'https://calendar.google.com/calendar/appointments/schedules
     <div class="container-custom">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
         <div class="premium-card flex items-center gap-6 border-gold-primary/30">
-          <Clock class="w-12 h-12 text-gold-primary shrink-0" />
+          <Clock className="w-12 h-12 text-gold-primary shrink-0" />
           <div>
             <h3 class="text-white font-bold">60 MINUTOS</h3>
             <p class="text-xs text-text-muted uppercase">Sesión Completa</p>
           </div>
         </div>
         <div class="premium-card flex items-center gap-6 border-gold-primary shadow-[0_0_20px_rgba(201,168,76,0.1)]">
-          <Gift class="w-12 h-12 text-gold-primary shrink-0" />
+          <Gift className="w-12 h-12 text-gold-primary shrink-0" />
           <div>
             <h3 class="text-white font-bold">100% GRATUITO</h3>
             <p class="text-xs text-text-muted uppercase">Sesión de Bienvenida</p>
           </div>
         </div>
         <div class="premium-card flex items-center gap-6 border-gold-primary/30">
-          <ShieldCheck class="w-12 h-12 text-gold-primary shrink-0" />
+          <ShieldCheck className="w-12 h-12 text-gold-primary shrink-0" />
           <div>
             <h3 class="text-white font-bold">VALOR REAL</h3>
             <p class="text-xs text-text-muted uppercase">Sin Humo</p>

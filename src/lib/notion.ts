@@ -1,4 +1,4 @@
-import { Client } from "@notionhq/client";
+import { Client, isFullPage, iteratePaginatedAPI } from "@notionhq/client";
 import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -29,7 +29,8 @@ const getEnv = (key: string): string => {
   return envCache[key] || (import.meta as any).env?.[key];
 };
 
-const IS_MOCK = getEnv("NOTION_MOCK") === "true" || !getEnv("NOTION_TOKEN") || getEnv("NOTION_TOKEN").includes("dummy");
+const IS_MOCK = getEnv("NOTION_MOCK") === "true" ||
+  ((import.meta.env.DEV || getEnv("PUBLIC_PREVIEW") === "true") && !getEnv("NOTION_TOKEN"));
 const IS_PREVIEW = getEnv("NOTION_PREVIEW") === "true";
 
 const notion = IS_MOCK ? null : new Client({ auth: getEnv("NOTION_TOKEN") });
@@ -140,11 +141,11 @@ async function getRichTextMarkdown(property: any): Promise<string> {
 // Caching
 const cache = new Map<string, any>();
 
-async function fetchFromNotion(databaseId: string | undefined, mapper: (row: any) => Promise<any>, mockData: any[], sorts: any[] = [], options?: { skipFilter?: boolean }) {
-  if (IS_MOCK || !databaseId) {
-    console.warn(`[notion] ⚠ Using mock data (IS_MOCK=${IS_MOCK}, dbId=${databaseId || 'undefined'})`);
-    return mockData;
-  }
+async function fetchFromNotion(envName: string, mapper: (row: any) => Promise<any>, mockData: any[], sorts: any[] = [], options?: { skipFilter?: boolean }) {
+  if (IS_MOCK) return mockData;
+
+  const databaseId = getEnv(envName);
+  if (!databaseId) throw new Error(`Falta la fuente de Notion ${envName}.`);
   
   const cacheKey = `${databaseId}-${IS_PREVIEW}`;
   if (cache.has(cacheKey)) {
@@ -163,15 +164,15 @@ async function fetchFromNotion(databaseId: string | undefined, mapper: (row: any
 
     console.log(`[notion] Querying data source ${databaseId}...`);
 
-    const response = await notion!.dataSources.query({
+    const pages = iteratePaginatedAPI(notion!.dataSources.query, {
       data_source_id: databaseId,
       filter,
       sorts,
     });
 
     const results = [];
-    for (const row of response.results) {
-      results.push(await mapper(row));
+    for await (const row of pages) {
+      if (isFullPage(row)) results.push(await mapper(row));
     }
     
     console.log(`[notion] ✓ Fetched ${results.length} items from ${databaseId}`);
@@ -180,14 +181,14 @@ async function fetchFromNotion(databaseId: string | undefined, mapper: (row: any
   } catch (error: any) {
     const code = error?.code || 'unknown';
     const msg = error?.message?.slice(0, 200) || 'No message';
-    console.error(`[notion] ✗ Error fetching DS ${databaseId}: [${code}] ${msg}`);
-    return mockData;
+    console.error(`[notion] Error al consultar ${envName}: [${code}] ${msg}`);
+    throw error;
   }
 }
 
 // API
 export async function getSecciones(): Promise<SeccionWeb[]> {
-  return await fetchFromNotion(getEnv("DS_SECCIONES_WEB"), async (row) => ({
+  return await fetchFromNotion("DS_SECCIONES_WEB", async (row) => ({
     Slug: getPlainText(row.properties["Slug"]),
     Título: getPlainText(row.properties["Título"]),
     Subtítulo: getPlainText(row.properties["Subtítulo"]),
@@ -202,7 +203,7 @@ export async function getSecciones(): Promise<SeccionWeb[]> {
 }
 
 export async function getAjustes(): Promise<Record<string, AjusteGlobal>> {
-  const data = await fetchFromNotion(getEnv("DS_AJUSTES_GLOBALES"), async (row) => ({
+  const data = await fetchFromNotion("DS_AJUSTES_GLOBALES", async (row) => ({
     Clave: getPlainText(row.properties["Clave"]),
     Valor: getPlainText(row.properties["Valor"]),
     Tipo: getSelect(row.properties["Tipo"]) as any,
@@ -218,7 +219,7 @@ export async function getAjustes(): Promise<Record<string, AjusteGlobal>> {
 }
 
 export async function getServicios(): Promise<Servicio[]> {
-  return await fetchFromNotion(getEnv("DS_SERVICIOS"), async (row) => ({
+  return await fetchFromNotion("DS_SERVICIOS", async (row) => ({
     Nombre: getPlainText(row.properties["Nombre"]),
     Icono: getPlainText(row.properties["Icono"]),
     "Descripción corta": getPlainText(row.properties["Descripción corta"]),
@@ -234,7 +235,7 @@ export async function getServicios(): Promise<Servicio[]> {
 }
 
 export async function getHitos(): Promise<Hito[]> {
-  return await fetchFromNotion(getEnv("DS_HITOS"), async (row) => ({
+  return await fetchFromNotion("DS_HITOS", async (row) => ({
     Título: getPlainText(row.properties["Título"]),
     Año: getNumber(row.properties["Año"]),
     "Fecha exacta": getDate(row.properties["Fecha exacta"]),
@@ -247,7 +248,7 @@ export async function getHitos(): Promise<Hito[]> {
 }
 
 export async function getFaqs(): Promise<Faq[]> {
-  return await fetchFromNotion(getEnv("DS_FAQ"), async (row) => ({
+  return await fetchFromNotion("DS_FAQ", async (row) => ({
     Pregunta: getPlainText(row.properties["Pregunta"]),
     Respuesta: await getRichTextMarkdown(row.properties["Respuesta"]),
     Categoría: getSelect(row.properties["Categoría"]) as any,
@@ -257,7 +258,7 @@ export async function getFaqs(): Promise<Faq[]> {
 }
 
 export async function getTestimonios(): Promise<Testimonio[]> {
-  return await fetchFromNotion(getEnv("DS_TESTIMONIOS"), async (row) => ({
+  return await fetchFromNotion("DS_TESTIMONIOS", async (row) => ({
     Nombre: getPlainText(row.properties["Nombre"]),
     Cargo: getPlainText(row.properties["Cargo"]),
     "Agencia / Empresa": getPlainText(row.properties["Agencia / Empresa"]),
@@ -272,7 +273,7 @@ export async function getTestimonios(): Promise<Testimonio[]> {
 }
 
 export async function getProyectos(): Promise<ProyectoCaso[]> {
-  return await fetchFromNotion(getEnv("DS_PROYECTOS_CASOS"), async (row) => ({
+  return await fetchFromNotion("DS_PROYECTOS_CASOS", async (row) => ({
     Cliente: getPlainText(row.properties["Cliente"]),
     Sector: getSelect(row.properties["Sector"]) as any,
     Problema: getPlainText(row.properties["Problema"]),
@@ -290,7 +291,7 @@ export async function getProyectos(): Promise<ProyectoCaso[]> {
 }
 
 export async function getCharlas(): Promise<Charla[]> {
-  return await fetchFromNotion(getEnv("DS_CHARLAS"), async (row) => ({
+  return await fetchFromNotion("DS_CHARLAS", async (row) => ({
     Título: getPlainText(row.properties["Título"]),
     Evento: getPlainText(row.properties["Evento"]),
     Fecha: getDate(row.properties["Fecha"]),
@@ -306,7 +307,7 @@ export async function getCharlas(): Promise<Charla[]> {
 }
 
 export async function getCursos(): Promise<Curso[]> {
-  return await fetchFromNotion(getEnv("DS_CURSOS"), async (row) => ({
+  return await fetchFromNotion("DS_CURSOS", async (row) => ({
     Nombre: getPlainText(row.properties["Nombre"]),
     Formato: getSelect(row.properties["Formato"]) as any,
     Horas: getNumber(row.properties["Horas"]),
@@ -321,7 +322,7 @@ export async function getCursos(): Promise<Curso[]> {
 }
 
 export async function getPodcasts(): Promise<Podcast[]> {
-  return await fetchFromNotion(getEnv("DS_PODCASTS"), async (row) => ({
+  return await fetchFromNotion("DS_PODCASTS", async (row) => ({
     Título: getPlainText(row.properties["Título"]),
     Programa: getPlainText(row.properties["Programa"]),
     Fecha: getDate(row.properties["Fecha"]),
@@ -334,7 +335,7 @@ export async function getPodcasts(): Promise<Podcast[]> {
 }
 
 export async function getBlog(): Promise<any[]> {
-  return await fetchFromNotion(getEnv("DS_BLOG"), async (row) => ({
+  return await fetchFromNotion("DS_BLOG", async (row) => ({
     Título: getPlainText(row.properties["Título"]),
     Slug: getPlainText(row.properties["Slug"]),
     Fecha: getDate(row.properties["Fecha publicación"]),
@@ -362,9 +363,8 @@ export async function getBlogPost(slug: string): Promise<any | null> {
       },
     });
 
-    if (!response.results.length) return null;
-
-    const row = response.results[0];
+    const row = response.results.find(isFullPage);
+    if (!row) return null;
     const pageId = row.id;
 
     // Fetch blocks using the page blocks API
@@ -386,7 +386,7 @@ export async function getBlogPost(slug: string): Promise<any | null> {
       Publicado: getCheckbox(row.properties["Publicado"]),
     };
   } catch (error: any) {
-    console.error(`[notion] ✗ Error fetching blog post "${slug}":`, error?.message?.slice(0, 200));
-    return null;
+    console.error(`[notion] Error al consultar el artículo "${slug}":`, error?.message?.slice(0, 200));
+    throw error;
   }
 }

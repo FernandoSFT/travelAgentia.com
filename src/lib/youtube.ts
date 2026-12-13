@@ -1,83 +1,53 @@
-/**
- * YouTube RSS parser — sin API key, solo feed público
- * Canal: TravelAgentIA
- * Canal RSS: https://www.youtube.com/feeds/videos.xml?channel_id=UCc2SjI5FP_DR2udtiVKpqWw
- */
+import { SaxesParser } from 'saxes';
 
 export interface YouTubeVideo {
   id: string;
   title: string;
-  videoId: string;
-  thumbnail: string;
-  channelTitle: string;
-  published: Date;
-  description: string;
-  url: string;
+  published: string;
 }
 
-const CHANNEL_ID = 'UCc2SjI5FP_DR2udtiVKpqWw';
-const RSS_URL = `/youtube-rss?channel_id=${CHANNEL_ID}`;
+const feed = 'https://www.youtube.com/feeds/videos.xml?channel_id=UCc2SjI5FP_DR2udtiVKpqWw';
 
-function parseDuration(seconds: number): string {
-  const h = Math.floor(seconds / 3600);
-  const m = Math.floor((seconds % 3600) / 60);
-  const s = seconds % 60;
-  if (h > 0) return `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
-  return `${m}:${s.toString().padStart(2, '0')}`;
-}
+export async function getYouTubeVideos(): Promise<YouTubeVideo[]> {
+  if (process.env.NOTION_MOCK === 'true') return [];
 
-function getThumbnail(videoId: string): string {
-  return `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`;
-}
+  try {
+    const response = await fetch(feed, { signal: AbortSignal.timeout(6000) });
+    if (!response.ok) return [];
 
-function extractText(el: Element | null, tag: string): string {
-  return el?.getElementsByTagName(tag)[0]?.textContent?.trim() ?? '';
-}
+    const videos: YouTubeVideo[] = [];
+    const tags: string[] = [];
+    let item: YouTubeVideo | undefined;
+    const parser = new SaxesParser();
 
-export async function getYouTubeVideos(max = 12): Promise<YouTubeVideo[]> {
-  const res = await fetch(RSS_URL);
-  if (!res.ok) throw new Error(`YouTube RSS error: ${res.status}`);
-
-  const xml = await res.text();
-
-  // Parser XML mínimo sin dependencias
-  const entries = xml.match(/<entry[^>]*>[\s\S]*?<\/entry>/gi) ?? [];
-  const videos: YouTubeVideo[] = [];
-
-  for (const entry of entries.slice(0, max)) {
-    const get = (tag: string) => {
-      const m = entry.match(new RegExp(`<${tag}[^>]*>([^<]*)</${tag}>`, 'i'));
-      return m?.[1]?.trim() ?? '';
-    };
-
-    const videoId = get('yt:videoId') || get('videoId') || '';
-    const title = get('title');
-    const publishedStr = get('published');
-    const description = get('media:description') || get('description');
-
-    // Thumbnail via known pattern
-    const thumbnail = getThumbnail(videoId);
-
-    videos.push({
-      id: videoId,
-      videoId,
-      title,
-      thumbnail,
-      channelTitle: 'TravelAgentIA',
-      published: new Date(publishedStr),
-      description,
-      url: `https://www.youtube.com/watch?v=${videoId}`,
+    parser.on('opentag', ({ name }) => {
+      tags.push(name);
+      if (name === 'entry') item = { id: '', title: '', published: '' };
     });
+
+    function collectText(text: string) {
+      if (!item || tags.at(-2) !== 'entry') return;
+      switch (tags.at(-1)) {
+        case 'yt:videoId': item.id += text; break;
+        case 'title': item.title += text; break;
+        case 'published': item.published += text; break;
+      }
+    }
+
+    parser.on('text', collectText);
+    parser.on('cdata', collectText);
+    parser.on('closetag', ({ name }) => {
+      tags.pop();
+      if (name !== 'entry' || !item) return;
+      item.id = item.id.trim();
+      item.title = item.title.trim();
+      if (/^[A-Za-z0-9_-]{11}$/.test(item.id) && item.title) videos.push(item);
+      item = undefined;
+    });
+
+    parser.write(await response.text()).close();
+    return videos.slice(0, 12);
+  } catch {
+    return [];
   }
-
-  return videos;
-}
-
-export async function getYouTubeChannel(): Promise<{
-  title: string;
-  videos: YouTubeVideo[];
-}> {
-  const videos = await getYouTubeVideos(12);
-  const title = videos[0]?.channelTitle ?? 'TravelAgentIA';
-  return { title, videos };
 }

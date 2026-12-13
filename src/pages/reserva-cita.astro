@@ -7,9 +7,8 @@ const ajustes = await getAjustes();
 const calendarUrl = ajustes["calendar_url"]?.Valor || import.meta.env.PUBLIC_CALENDAR_URL || "";
 ---
 
-<Layout title="Reserva tu cita">
+<Layout title="Reserva tu cita" description="Consulta el calendario de TravelAgentIA para elegir el horario de una reunión.">
 	<main class="min-h-screen pt-24 pb-12 bg-background relative flex flex-col items-center">
-		<div class="absolute inset-0 bg-[url('/noise.png')] opacity-5 pointer-events-none"></div>
 
 		<div class="container mx-auto px-4 relative z-10 text-center max-w-4xl mb-8">
 			<h1 class="text-4xl md:text-5xl mb-4 text-gradient">Reserva tu cita</h1>

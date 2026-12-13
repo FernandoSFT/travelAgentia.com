@@ -12,10 +12,10 @@ const ALLOWED_TAGS = [
   'ul', 'ol', 'li',
   'a', 'blockquote', 'code', 'pre',
   'table', 'thead', 'tbody', 'tr', 'th', 'td',
-  'figure', 'figcaption',
+  'figure', 'figcaption', 'img', 'hr',
 ];
 
-const ALLOWED_ATTR = ['href', 'src', 'alt', 'title', 'class', 'target', 'rel'];
+const ALLOWED_ATTR = ['href', 'src', 'alt', 'title', 'class'];
 
 // Configurar marked para enlaces seguros
 marked.setOptions({
@@ -43,11 +43,18 @@ export function sanitizeHtml(dirty: string): string {
     html = dirty;
   }
 
+  return sanitizeMarkup(html);
+}
+
+export function sanitizeMarkdown(markdown: string): string {
+  return sanitizeMarkup(marked.parse(markdown, { async: false }));
+}
+
+function sanitizeMarkup(html: string): string {
   return DOMPurify.sanitize(html, {
     ALLOWED_TAGS,
     ALLOWED_ATTR,
     ALLOW_DATA_ATTR: false,
-    ADD_ATTR: ['target'],
     FORCE_BODY: false,
   });
 }

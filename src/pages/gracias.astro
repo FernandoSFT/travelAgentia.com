@@ -6,9 +6,8 @@ const secciones = await getSecciones();
 const data = secciones.find(s => s.Slug === "gracias" || (s.Página === "Global" && s.Slug === "gracias"));
 ---
 
-<Layout title="Gracias">
+<Layout title="Gracias" description="Confirmación del envío de tu consulta a TravelAgentIA.">
 	<main class="min-h-screen flex items-center justify-center relative bg-background">
-		<div class="absolute inset-0 bg-[url('/noise.png')] opacity-5 pointer-events-none"></div>
 		
 		<div class="container mx-auto px-4 relative z-10 text-center max-w-2xl">
 			<h1 class="text-4xl md:text-5xl mb-6 text-gradient">

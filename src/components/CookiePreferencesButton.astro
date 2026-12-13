@@ -1,0 +1,11 @@
+---
+const { class: className } = Astro.props;
+---
+<button type="button" class={className} data-open-cookie-preferences>Gestionar cookies</button>
+<script>
+  document.addEventListener('click', event => {
+    if (event.target instanceof Element && event.target.closest('[data-open-cookie-preferences]')) {
+      window.dispatchEvent(new CustomEvent('openCookiePanel'));
+    }
+  });
+</script>
