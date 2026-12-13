@@ -158,7 +158,13 @@
   }
 
   @keyframes soft-reveal {
-    0% { opacity: 0; transform: translateY(20px); filter: blur(10px); }
-    100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+    from { transform: translateY(12px); }
+    to { transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-ken-burns, .animate-float, .animate-soft-reveal {
+      animation: none;
+    }
   }
 }
