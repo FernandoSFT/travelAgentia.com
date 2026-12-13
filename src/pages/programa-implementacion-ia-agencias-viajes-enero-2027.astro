@@ -1,0 +1,289 @@
+---
+import CourseLeadForm from '../components/CourseLeadForm';
+import CoursePresentationVideo from '../components/CoursePresentationVideo.astro';
+import Layout from '../layouts/Layout.astro';
+
+const title = '2.º Programa de Implementación de IA para Agencias de Viajes';
+const courseName = `${title} · Enero 2027`;
+const leadSource = 'travelagentia.com/programa-implementacion-ia-agencias-viajes-enero-2027';
+const leadOptions = [
+  'Enero 2027 · Consultar disponibilidad',
+  'Enero 2027 · Más información',
+];
+const description = 'Ocho semanas para incorporar la IA al trabajo diario de tu agencia con Fernando Córdoba. 16 sesiones en directo, dos consultorías individuales y 12 plazas.';
+const sessionWeeks = [
+  ['2027-01-13', '2027-01-15'],
+  ['2027-01-20', '2027-01-22'],
+  ['2027-01-27', '2027-01-29'],
+  ['2027-02-03', '2027-02-05'],
+  ['2027-02-10', '2027-02-12'],
+  ['2027-02-17', '2027-02-19'],
+  ['2027-02-24', '2027-02-26'],
+  ['2027-03-03', '2027-03-05'],
+] as const;
+const sessionDate = new Intl.DateTimeFormat('es-ES', {day: 'numeric', month: 'long', timeZone: 'UTC'});
+const formatSession = (date: string) => sessionDate.format(new Date(date));
+---
+
+<Layout title={title} description={description} ogImage="/images/og/og-formacion.png" showSiteChrome={false}>
+  <div class="program-page" id="inicio">
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="top">
+      <nav class="wrap nav" aria-label="Navegación principal">
+        <a class="brand" href="#inicio">TravelAgentIA</a>
+        <div class="nav-links"><a href="#programa">El programa</a><a href="#calendario">Calendario</a><a href="#primera-edicion">Primera edición</a><a href="#plazas">Precios</a></div>
+        <a class="button secondary" href="#contacto">Contactar</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <section class="hero" aria-labelledby="titulo">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="kicker">Edición enero 2027</p>
+            <h1 id="titulo">2.º Programa de Implementación de IA <span>para Agencias de Viajes</span></h1>
+            <p class="byline">Creado e impartido por Fernando Córdoba<span>Agente de viajes en activo y consultor de IA</span></p>
+            <p class="hero-copy">Ocho semanas para incorporar la IA al trabajo diario de tu agencia, con sesiones en directo y acompañamiento individual para avanzar sobre tus propios casos.</p>
+            <div class="actions"><a class="button" href="#plazas">Ver tarifas y plazas</a><a class="text-link" href="#programa">Ver el programa</a><a class="text-link" href="#alcance">Qué incluye y qué no</a></div>
+            <p class="dates">Sesiones en directo · 13 de enero – 5 de marzo de 2027</p>
+            <p class="session-hours">Miércoles y viernes de 17:00 a 19:00 · Hora peninsular española</p>
+          </div>
+          <figure class="portrait">
+            <img src="/images/fernando-elegante.jpg" width="864" height="1184" alt="Retrato de Fernando Córdoba">
+            <figcaption><strong>Fernando Córdoba</strong>SAFE TOUR · TravelAgentIA</figcaption>
+          </figure>
+        </div>
+      </section>
+      <div class="stats">
+        <dl class="wrap"><div><dt>semanas de programa</dt><dd>8</dd></div><div><dt>sesiones en directo</dt><dd>16</dd></div><div><dt>consultorías individuales</dt><dd>2</dd></div><div><dt>plazas en total</dt><dd>12</dd></div></dl>
+      </div>
+      <section class="wrap section" id="ventajas" aria-labelledby="diferencia">
+        <div class="section-title"><h2 id="diferencia">De agente de viajes a agente de viajes</h2></div>
+        <div class="features">
+          <article class="feature"><h3>Experiencia de agencia</h3><p>Fernando Córdoba dirige SAFE TOUR y trabaja como consultor de IA. Conoce de primera mano el día a día de una agencia.</p></article>
+          <article class="feature"><h3>Aplicación a tus propios casos</h3><p>Lleva situaciones de tu agencia a las sesiones y practica entre ellas para avanzar durante las ocho semanas.</p></article>
+          <article class="feature"><h3>150 minutos de consultoría individual</h3><p>Dos citas para adaptar la implementación a tu agencia, revisar avances y resolver dudas contigo.</p></article>
+        </div>
+        <div class="dot"><strong>Novedad · DOT de ChatGPT</strong><span>Veremos su aplicación al trabajo diario de una agencia.</span></div>
+        <section class="syllabus" id="programa" aria-labelledby="temario">
+          <h2 id="temario">El programa en tres partes</h2>
+          <p class="syllabus-intro">Prepara tu entorno de IA, dale continuidad al trabajo y enséñale a seguir los criterios de tu agencia.</p>
+          <div class="syllabus-grid">
+            <article class="syllabus-card">
+              <h3>El harness</h3>
+              <p>El entorno desde el que trabajas con la IA.</p>
+              <ul>
+                <li>Elegir las herramientas de IA adecuadas para las tareas de tu agencia.</li>
+                <li>Practicar cómo encargar un trabajo y revisar lo que devuelve la IA.</li>
+                <li>Definir qué tareas puede asumir y cuáles requieren tu revisión.</li>
+              </ul>
+            </article>
+            <article class="syllabus-card">
+              <h3>La memoria</h3>
+              <p>El contexto que te permite retomar el trabajo.</p>
+              <ul>
+                <li>Decidir qué información conviene conservar y qué datos requieren especial cuidado.</li>
+                <li>Organizar antecedentes, acuerdos y pendientes para continuar un caso con contexto.</li>
+                <li>Practicar el seguimiento de una petición o expediente.</li>
+              </ul>
+            </article>
+            <article class="syllabus-card">
+              <h3>El cerebro</h3>
+              <p>El método y los criterios propios de tu agencia.</p>
+              <ul>
+                <li>Trasladar tus procedimientos y criterios al trabajo con la IA.</li>
+                <li>Aplicar ese método a casos como preparar una propuesta o revisar un presupuesto.</li>
+                <li>Comprobar el resultado y ajustar las indicaciones a medida que aprendes.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+        <section class="schedule" id="calendario" aria-labelledby="calendario-titulo">
+          <div class="section-title">
+            <h2 id="calendario-titulo">Calendario de las sesiones</h2>
+            <p id="calendario-horario">16 sesiones grupales en directo en 2027. Todas se celebran de <strong>17:00 a 19:00, hora peninsular española</strong>.</p>
+          </div>
+          <div class="schedule-panel">
+            <table aria-labelledby="calendario-titulo" aria-describedby="calendario-horario">
+              <thead>
+                <tr><th scope="col">Semana</th><th scope="col">Miércoles</th><th scope="col">Viernes</th></tr>
+              </thead>
+              <tbody>
+                {sessionWeeks.map(([wednesday, friday], index) => (
+                  <tr>
+                    <th scope="row">{index + 1}</th>
+                    <td><time datetime={wednesday}>{formatSession(wednesday)}</time></td>
+                    <td><time datetime={friday}>{formatSession(friday)}</time></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="edition-video" id="primera-edicion" aria-labelledby="primera-edicion-titulo">
+          <div class="section-title">
+            <h2 id="primera-edicion-titulo">Así fue la primera edición</h2>
+            <p>En el vídeo de presentación, Fernando explica cómo se plantearon las sesiones en directo y el trabajo con casos de agencia.</p>
+          </div>
+          <div class="edition-player"><CoursePresentationVideo /></div>
+          <p class="edition-link"><a class="text-link" href="/curso-chatgpt-work-agencias-viajes/#video-curso">Ver la página de la primera edición</a></p>
+        </section>
+        <div class="coverage" id="alcance">
+          <h2>Qué entra en tu plaza</h2>
+          <div class="coverage-grid">
+            <article class="coverage-card included">
+              <h3>Qué incluye</h3>
+              <ul>
+                <li><strong>16 sesiones grupales en directo</strong> a lo largo de ocho semanas.</li>
+                <li><strong>Dos consultorías individuales</strong> de 60 y 90 minutos con Fernando Córdoba.</li>
+                <li><strong>Guías y materiales de trabajo</strong> para aplicar lo aprendido durante el programa.</li>
+                <li><strong>Una plaza para un participante</strong> de tu agencia.</li>
+              </ul>
+            </article>
+            <article class="coverage-card">
+              <h3>Qué no incluye</h3>
+              <ul>
+                <li><strong>Licencias o suscripciones de terceros</strong> que pueda necesitar tu agencia. Se detallarán antes del pago.</li>
+                <li><strong>Montaje llave en mano o desarrollos a medida.</strong> Tu agencia lleva a cabo la implementación con el acompañamiento del programa.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="pricing section" id="plazas" aria-labelledby="tarifas">
+        <div class="wrap">
+          <div class="section-title"><h2 id="tarifas">Tarifas e inscripción</h2><p>12 plazas en total, con un participante por agencia. Inscripción prevista del 4 al 8 de enero de 2027 o hasta completar el cupo.</p></div>
+          <div class="prices">
+            <article class="price-card"><h3>Edición enero 2027</h3><div class="amount">749 <small>€</small></div><p class="tax">IVA incluido · Pago único por agencia</p><p class="terms">Una plaza con acceso a las sesiones, las consultorías y el material del programa.</p><a class="button" href="#contacto">Consultar disponibilidad</a></article>
+          </div>
+        </div>
+      </section>
+      <section class="wrap section contact" id="contacto" aria-labelledby="contact-title">
+        <div class="section-title"><h2 id="contact-title">Consulta tu plaza</h2><p>Cuéntame qué necesita tu agencia. Te responderé con la disponibilidad y los pasos para formalizar la inscripción.</p></div>
+        <CourseLeadForm client:visible courseName={courseName} source={leadSource} options={leadOptions} />
+      </section>
+      <section class="wrap section faq" id="preguntas" aria-labelledby="faq-title">
+        <h2 id="faq-title">Preguntas frecuentes</h2>
+        <div>
+          <details><summary>¿A quién va dirigido?</summary><p>A profesionales de agencias de viajes que quieren aplicar la IA a su actividad diaria, con sesiones guiadas y acompañamiento individual.</p></details>
+          <details><summary>¿Cómo se confirma mi plaza?</summary><p>Primero comprobamos la disponibilidad al recibir tu consulta. La plaza se confirma después con un pago único.</p></details>
+          <details><summary>¿Qué herramientas necesito?</summary><p>Los requisitos y las licencias se detallarán antes de pagar. Las suscripciones de terceros que se necesiten se contratan por separado.</p></details>
+        </div>
+      </section>
+    </main>
+    <footer class="footer"><div class="wrap"><a class="brand" href="#inicio">TravelAgentIA</a><a href="/">Visitar TravelAgentIA</a></div></footer>
+  </div>
+</Layout>
+
+<style>
+.program-page{color-scheme:dark;background:var(--base);color:var(--strong);font:1rem/1.6 var(--sans);--base:#0d0e0e;--panel:#161716;--gold:#dcc382;--strong:#f6f1e7;--muted:#bab6ad;--rule:#34312a;--display:var(--font-playfair);--sans:var(--font-inter)}
+*,*::before,*::after{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+section[id],.coverage[id]{scroll-margin-top:2rem}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:5px}
+img{display:block;width:100%;height:auto}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--display);font-weight:500;line-height:1.04;letter-spacing:-.045em}
+h2{font-size:clamp(2.4rem,4.6vw,4.15rem)}
+h3{line-height:1.3}
+.wrap{width:min(1200px,100% - 7rem);margin-inline:auto}
+.skip{position:absolute;left:1rem;top:1rem;z-index:5;transform:translateY(-200%);background:var(--strong);color:var(--base);padding:.5rem 1rem}
+.skip:focus{transform:none}
+.top{border-bottom:1px solid var(--rule)}
+.nav{min-height:77px;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.brand{font:700 clamp(1.25rem,2.4vw,1.65rem)/1 var(--display);letter-spacing:-.055em;color:var(--gold);white-space:nowrap}
+.nav-links{display:flex;align-items:center;gap:clamp(1rem,3vw,2.5rem);font-size:.875rem;color:var(--muted)}
+.nav-links a:hover,.text-link:hover{color:var(--strong)}
+.button{display:inline-flex;justify-content:center;align-items:center;min-height:47px;padding:.65rem 1.15rem;border:1px solid var(--gold);border-radius:5px;background:var(--gold);color:#171409;font-size:.9rem;font-weight:700;line-height:1.35;text-align:center}
+.button:hover{background:#ecd799;border-color:#ecd799}
+.button.secondary{color:var(--strong);background:transparent;border-color:#5b5546}
+.button.secondary:hover{border-color:var(--gold);color:var(--gold)}
+.nav .button{min-height:40px;padding:.55rem .95rem;font-size:.83rem}
+.hero{background:radial-gradient(ellipse at 86% 28%,#252016 0,transparent 58%),var(--base)}
+.hero-grid{display:grid;grid-template-columns:1.44fr 1fr;gap:clamp(2rem,6vw,6rem);padding-block:clamp(3.2rem,6vw,6rem) 3.8rem;align-items:center}
+.kicker{display:flex;align-items:center;gap:.65rem;font-size:.82rem;font-weight:650;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+.kicker::before{content:"";width:20px;height:1px;background:var(--gold);flex:none}
+h1{font-size:clamp(3.05rem,5.25vw,5.3rem);margin:1rem 0 1.25rem;text-wrap:balance}
+h1 span{display:block;color:var(--gold)}
+.byline{font-size:clamp(1rem,1.35vw,1.2rem);font-weight:670;line-height:1.45}
+.byline span{display:block;color:var(--gold);font-size:clamp(.94rem,1.3vw,1.09rem);font-weight:550;margin-top:.18rem}
+.hero-copy{color:var(--muted);max-width:49ch;margin:1.15rem 0 1.7rem}
+.actions{display:flex;flex-wrap:wrap;gap:.65rem 1.2rem;align-items:center}
+.text-link{color:var(--gold);font-size:.9rem;font-weight:600;text-decoration:underline;text-underline-offset:.32rem}
+.dates{margin-top:1.05rem;color:var(--muted);font-size:.88rem}
+.session-hours{color:var(--gold);font-size:.88rem;font-weight:600}
+.portrait{margin:0;position:relative;isolation:isolate;border:1px solid #5b4b2e;border-radius:8px;overflow:hidden;background:#222633;aspect-ratio: .94}
+.portrait img{height:100%;object-fit:cover;object-position:50% 30%}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(13,13,13,.83) 100%);pointer-events:none}
+.portrait figcaption{position:absolute;bottom:1.3rem;left:1.45rem;right:1.45rem;z-index:1;font-size:.84rem;color:#e5ddcb}
+.portrait strong{display:block;color:#fff;font-size:1.1rem}
+.stats{border-block:1px solid var(--rule);background:#121311}
+.stats dl{margin-block:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.stats dl div{display:flex;align-items:center;gap:.85rem;padding:1.25rem 1rem;border-right:1px solid var(--rule)}
+.stats dl div:first-child{padding-left:0}
+.stats dl div:last-child{border:0}
+.stats dt{order:2;font-size:.85rem;color:var(--muted);line-height:1.4}
+.stats dd{margin:0;color:var(--gold);font:500 2.3rem/1 var(--display)}
+.section{padding-block:clamp(3.1rem,7vw,6.35rem)}
+.section-title{max-width:690px;margin-bottom:2rem}
+.section-title h2{margin-bottom:.65rem}
+.section-title p,.feature p,.coverage-card li,.price-card p,.faq summary~p{color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.feature{padding:1.3rem 0 0;border-top:1px solid #6b5938}
+.feature h3{margin-bottom:.55rem;font-size:1.14rem}
+.feature p{max-width:36ch}
+.dot{margin-top:2.1rem;padding:1.15rem 1.3rem;border:1px solid #52462e;border-inline-start:3px solid var(--gold);background:#191811;border-radius:5px;display:flex;align-items:baseline;gap:1.15rem}
+.dot strong{color:var(--gold);flex:none}
+.dot span{color:#d5cdb9}
+.syllabus,.schedule,.edition-video,.coverage{margin-top:clamp(2.2rem,4vw,3.8rem)}
+.syllabus h2{margin-bottom:.65rem}
+.syllabus-intro{max-width:65ch;color:var(--muted);margin-bottom:1.35rem}
+.syllabus-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
+.syllabus-card{padding:clamp(1.1rem,2.4vw,1.65rem);background:var(--panel);border:1px solid var(--rule);border-top:2px solid var(--gold);border-radius:8px}
+.syllabus-card h3{font:500 clamp(1.6rem,2.4vw,2.1rem)/1.15 var(--display);color:var(--gold);margin-bottom:.55rem}
+.syllabus-card p{font-weight:620;line-height:1.45}
+.syllabus-card ul{margin:.85rem 0 0;padding-inline-start:1.15rem;color:var(--muted)}
+.syllabus-card li+li{margin-top:.55rem}
+.schedule-panel{border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.schedule table{width:100%;border-collapse:collapse;text-align:left;background:var(--panel)}
+.schedule th,.schedule td{padding:.75rem clamp(.55rem,2.1vw,1.3rem)}
+.schedule thead{background:#242017;color:var(--gold)}
+.schedule tbody th{color:var(--muted);font-weight:500}
+.schedule tbody tr+tr{border-top:1px solid var(--rule)}
+.schedule tbody tr:nth-child(even){background:#191a18}
+.edition-player{max-width:49rem}
+.edition-link{margin-top:.7rem}
+.coverage h2{margin-bottom:1.35rem}
+.coverage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.coverage-card{padding:clamp(1.2rem,3vw,2rem);background:var(--panel);border:1px solid var(--rule);border-radius:8px}
+.coverage-card.included{border-color:#75613a;background:#1a1913}
+.coverage-card h3{font-size:1.25rem}
+.coverage-card.included h3{color:var(--gold)}
+.coverage-card ul{margin:.85rem 0 0;padding-inline-start:1.15rem}
+.coverage-card li+li{margin-top:.65rem}
+.coverage-card strong{color:var(--strong)}
+@media(max-width:850px){.syllabus-grid{grid-template-columns:1fr}}
+@media(max-width:670px){.coverage-grid{grid-template-columns:1fr}}
+.pricing{background:#131412;border-block:1px solid var(--rule)}
+.prices{max-width:39rem}
+.price-card{display:flex;flex-direction:column;align-items:flex-start;background:#1a1b18;border:1px solid var(--rule);border-radius:8px;padding:clamp(1.3rem,3vw,2.1rem)}
+.price-card .amount{font:500 clamp(3.15rem,6vw,5.15rem)/1 var(--display);letter-spacing:-.065em;color:var(--strong);margin:.7rem 0 .45rem}
+.price-card .amount small{font-size:.52em;letter-spacing:0}
+.price-card .tax{color:var(--gold);font-size:.86rem}
+.price-card .terms{font-size:.92rem;margin:1rem 0 1.3rem}
+.price-card .button{margin-top:auto}
+.faq{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.4fr);gap:clamp(1.35rem,6vw,5rem)}
+.faq details{border-top:1px solid var(--rule);padding:.95rem 0}
+.faq details:last-child{border-bottom:1px solid var(--rule)}
+.faq summary{font-weight:650;cursor:pointer;min-height:28px}
+.faq details p{margin:.65rem 0 .15rem 1rem;max-width:58ch}
+.contact{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr);gap:clamp(1.4rem,6vw,5rem);border-bottom:1px solid var(--rule)}
+.contact .section-title{margin:0}
+.contact :global(form){max-width:none}
+@media(max-width:670px){.contact{grid-template-columns:1fr}}
+.footer{border-top:1px solid var(--rule);color:var(--muted)}
+.footer .wrap{padding-block:1.6rem;display:flex;justify-content:space-between;align-items:center;gap:1.25rem;font-size:.86rem}
+@media(max-width:850px){.wrap{width:min(1200px,100% - 3.5rem)}.hero-grid{gap:2rem}.nav-links{gap:1rem}.stats dl div{gap:.55rem;padding:.9rem .65rem}.stats dd{font-size:1.95rem}}
+@media(max-width:670px){.wrap{width:calc(100% - 2rem)}.nav{min-height:62px;gap:.65rem}.nav-links{display:none}.hero-grid,.features,.prices,.faq{grid-template-columns:1fr}.hero-grid{padding-block:2.6rem 1.85rem;gap:1.6rem}.hero h1{font-size:clamp(2.45rem,9.3vw,3.8rem);text-wrap:initial}.portrait{aspect-ratio:1.23}.portrait img{object-position:center 25%}.stats dl{grid-template-columns:repeat(2,1fr)}.stats dl div{padding:.75rem .4rem}.stats dl div:nth-child(odd){padding-left:0}.stats dl div:nth-child(even){padding-left:.8rem;border-right:none}.stats dl div:nth-child(-n+2){border-bottom:1px solid var(--rule)}.dot{display:block}.dot strong{display:block;margin-bottom:.35rem}.section-title{margin-bottom:1.35rem}.footer .wrap{align-items:flex-start;flex-direction:column;gap:.65rem}}
+@media(prefers-reduced-motion:reduce){.program-page :global(*){scroll-behavior:auto}}
+</style>

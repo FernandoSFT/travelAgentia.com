@@ -12,6 +12,12 @@ const interestOptions = [
   'No lo tengo claro, quiero asesoramiento',
 ] as const;
 
+interface Props {
+  courseName?: string;
+  source?: string;
+  options?: readonly string[];
+}
+
 type SubmissionStatus =
   | { type: 'idle'; message: '' }
   | { type: 'success' | 'error'; message: string };
@@ -19,7 +25,11 @@ type SubmissionStatus =
 const fieldClass =
   'min-h-12 w-full rounded-lg border border-white/20 bg-[#0A0A0A] px-4 py-3 text-text-main placeholder:text-text-muted/70 transition-colors focus:border-gold-primary focus:outline-none focus:ring-2 focus:ring-gold-primary/40';
 
-export default function CourseLeadForm() {
+export default function CourseLeadForm({
+  courseName = 'ChatGPT Work para agencias de viajes',
+  source = 'travelagentia.com/curso-chatgpt-work-agencias-viajes',
+  options = interestOptions,
+}: Props = {}) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<SubmissionStatus>({ type: 'idle', message: '' });
   const submissionLock = useRef(false);
@@ -75,9 +85,9 @@ export default function CourseLeadForm() {
       mensaje: readField('mensaje'),
       fuente: 'travelagentia.com',
       tipo: 'consulta',
-      curso: 'ChatGPT Work para agencias de viajes',
+      curso: courseName,
       rgpd: formData.get('rgpd') === 'on',
-      source: 'travelagentia.com/curso-chatgpt-work-agencias-viajes',
+      source,
       utm_source: params.get('utm_source') ?? '',
       utm_medium: params.get('utm_medium') ?? '',
       utm_campaign: params.get('utm_campaign') ?? '',
@@ -122,6 +132,7 @@ export default function CourseLeadForm() {
 
   return (
     <form
+      method="post"
       onSubmit={handleSubmit}
       aria-busy={isSubmitting}
       className="mx-auto w-full max-w-3xl rounded-2xl border border-gold-primary/30 bg-[#111111] p-5 shadow-2xl shadow-black/30 sm:p-8 lg:p-10"
@@ -215,7 +226,7 @@ export default function CourseLeadForm() {
           <option value="" disabled>
             Selecciona una opción
           </option>
-          {interestOptions.map((option) => (
+          {options.map((option) => (
             <option key={option} value={option}>
               {option}
             </option>

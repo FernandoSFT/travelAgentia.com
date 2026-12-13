@@ -1,0 +1,18 @@
+---
+const videoId = 'MrodwKBmAi8';
+---
+
+<div class="relative aspect-video overflow-hidden rounded-2xl border border-gold-primary/40 bg-black shadow-xl">
+  <iframe
+    src={`https://www.youtube.com/embed/${videoId}?rel=0`}
+    title="Fernando explica cómo funcionan las sesiones de la primera edición"
+    class="absolute inset-0 h-full w-full"
+    loading="lazy"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen
+    referrerpolicy="strict-origin-when-cross-origin"
+  ></iframe>
+</div>
+<p class="mt-4 text-sm text-text-muted">
+  Si el vídeo no se carga, <a href={`https://youtu.be/${videoId}`} target="_blank" rel="noopener noreferrer" class="text-gold-light underline underline-offset-4">ábrelo directamente en YouTube</a>.
+</p>

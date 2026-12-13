@@ -8,12 +8,14 @@ interface Props {
 	title: string;
 	description?: string;
 	ogImage?: string;
+	showSiteChrome?: boolean;
 }
 
 const {
 	title,
 	description = "Inteligencia Artificial que funciona porque la usamos cada día. De agente a agente.",
-	ogImage = "/images/og-home.png"
+	ogImage = "/images/og-home.png",
+	showSiteChrome = true,
 } = Astro.props;
 
 const pathname = Astro.url.pathname;
@@ -192,9 +194,9 @@ const serviceSchema = isServicios ? [
 		<slot name="head" />
 	</head>
 	<body>
-		<Navbar />
+		{showSiteChrome && <Navbar />}
 		<slot />
-		<Footer />
+		{showSiteChrome && <Footer />}
 
 		<CookieBanner client:load />
 
