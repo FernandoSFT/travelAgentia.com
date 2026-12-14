@@ -56,6 +56,8 @@ El build de producción requiere el token de Notion, las fuentes que usan las p�
 
 El repositorio incluye un workflow que valida y llama al hook de Vercel. Si el dominio se sirve mediante Caddy, la publicación de Vercel y la actualización del directorio estático de Caddy se verifican por separado.
 
+Para publicar en el servidor con Caddy, ejecuta `scripts/deploy-caddy.sh` desde un checkout del servidor (`detect`, después `check` y `apply`). El script compila `origin/main` en un worktree temporal, comprueba que ningún otro sitio de Caddy usa el directorio, guarda una copia y sustituye solo los ficheros del sitio. No modifica ni recarga Caddy. `rollback` restaura la última copia.
+
 ## Configuración Avanzada y Entornos
 
 ### Modo Mock (Pruebas locales sin API real)
