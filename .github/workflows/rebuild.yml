@@ -35,26 +35,40 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Trigger Vercel Deploy Hook
+        id: vercel
         env:
           VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: |
           if [ -z "$VERCEL_DEPLOY_HOOK" ]; then
-            echo "Error: VERCEL_DEPLOY_HOOK secret is not set."
+            echo "::error title=Missing deployment credential::VERCEL_DEPLOY_HOOK is unavailable to this workflow."
             exit 1
           fi
-          curl --silent --show-error --fail --max-time 30 --output /dev/null --request POST "$VERCEL_DEPLOY_HOOK"
+          status="$(curl --silent --max-time 30 --output /dev/null --write-out '%{http_code}' --request POST "$VERCEL_DEPLOY_HOOK")" || status=000
+          if [[ "$status" != 2?? ]]; then
+            echo "::error title=Vercel hook failed::The Vercel deploy hook returned status $status."
+            exit 1
+          fi
       - name: Verify the public program page
+        if: always() && !cancelled()
+        env:
+          HOOK_OUTCOME: ${{ steps.vercel.outcome }}
         run: |
           response="$(mktemp)"
-          for attempt in {1..20}; do
-            if curl --silent --show-error --fail --max-time 10 --output "$response" \
-              https://travelagentia.com/programa-implementacion-ia-agencias-viajes-enero-2027/ &&
+          trap 'rm -f "$response"' EXIT
+          attempts=1
+          if [[ "$HOOK_OUTCOME" == success ]]; then
+            attempts=20
+          fi
+          for ((attempt=1; attempt<=attempts; attempt++)); do
+            status="$(curl --silent --max-time 10 --output "$response" --write-out '%{http_code}' \
+              https://travelagentia.com/programa-implementacion-ia-agencias-viajes-enero-2027/)" || status=000
+            if [[ "$status" == 200 ]] &&
               grep -Fq '2.º Programa de Implementación de IA' "$response" &&
               grep -Fq '/images/fernando-480.webp' "$response"; then
-              echo "The updated program is available on travelagentia.com."
+              echo "::notice title=Public program verified::The updated program is available on travelagentia.com."
               exit 0
             fi
-            sleep 15
+            if (( attempt < attempts )); then sleep 15; fi
           done
-          echo "The deploy hook responded, but travelagentia.com has not served the updated page."
+          echo "::error title=Public program not verified::The public route returned status $status or did not contain the expected release markers."
           exit 1
