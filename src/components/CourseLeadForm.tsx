@@ -1,16 +1,15 @@
 import { getLeadWebhook, isLeadAccepted, unavailableLeadMessage } from '../lib/leadWebhook';
+import { januaryProgramme } from '../lib/siteRoutes';
 import { useRef, useState, type SubmitEvent } from 'react';
 import { AlertCircle, CheckCircle2, Loader2, Send } from 'lucide-react';
 
 const REQUEST_TIMEOUT_MS = 12_000;
 
+const defaultCourseName = '2.º Programa de Implementación de IA para Agencias de Viajes · Enero 2027';
+const defaultSource = `travelagentia.com${januaryProgramme.slice(0, -1)}`;
 const interestOptions = [
-  'Programa completo — En directo por Google Meet (484 € IVA incluido)',
-  'Programa completo — Edición online (424 € IVA incluido)',
-  'Curso 1 — Preparar ChatGPT',
-  'Curso 2 — Aplicar a tu agencia',
-  'Acompañamiento de implantación',
-  'No lo tengo claro, quiero asesoramiento',
+  'Enero 2027 · Consultar disponibilidad',
+  'Enero 2027 · Más información',
 ] as const;
 
 interface Props {
@@ -27,8 +26,8 @@ const fieldClass =
   'min-h-12 w-full rounded-lg border border-white/20 bg-[#0A0A0A] px-4 py-3 text-text-main placeholder:text-text-muted/70 transition-colors focus:border-gold-primary focus:outline-none focus:ring-2 focus:ring-gold-primary/40';
 
 export default function CourseLeadForm({
-  courseName = 'ChatGPT Work para agencias de viajes',
-  source = 'travelagentia.com/curso-chatgpt-work-agencias-viajes',
+  courseName = defaultCourseName,
+  source = defaultSource,
   options = interestOptions,
 }: Props = {}) {
   const [isSubmitting, setIsSubmitting] = useState(false);

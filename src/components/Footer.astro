@@ -1,5 +1,6 @@
 ---
 import CookiePreferencesButton from "./CookiePreferencesButton.astro";
+import { januaryProgramme } from '../lib/siteRoutes';
 const currentYear = new Date().getFullYear();
 ---
 <footer class="bg-[#0A0A0A] border-t border-[#2D2D2D] pt-20 pb-10">
@@ -29,6 +30,7 @@ const currentYear = new Date().getFullYear();
           <li><a href="/casos" class="text-text-muted hover:text-gold-primary transition-colors">Casos reales</a></li>
           <li><a href="/blog" class="text-text-muted hover:text-gold-primary transition-colors">Blog</a></li>
           <li><a href="/cursos" class="text-text-muted hover:text-gold-primary transition-colors">Cursos</a></li>
+          <li><a href={januaryProgramme} class="text-text-muted hover:text-gold-primary transition-colors">Programa IA · Enero 2027</a></li>
           <li><a href="/faq" class="text-text-muted hover:text-gold-primary transition-colors">FAQ</a></li>
         </ul>
       </div>

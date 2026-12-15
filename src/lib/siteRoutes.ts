@@ -6,6 +6,7 @@ export const redirects: Record<string, string> = {
   '/cursos': '/formacion',
   '/servicios/llaves-en-mano': '/servicios',
   '/servicios/ponencias': '/prensa-y-ponente',
+  '/curso-chatgpt-work-agencias-viajes': januaryProgramme,
 };
 
 const noIndexPaths = new Set([
