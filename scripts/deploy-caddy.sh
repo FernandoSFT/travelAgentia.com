@@ -91,7 +91,11 @@ build() {
   command -v rsync >/dev/null || die "Falta rsync."
   local node_major
   node_major="$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)"
-  (( node_major >= 24 )) || die "Se necesita Node.js 24 (versión actual: $(node -v 2>/dev/null || echo ninguna))."
+  (( node_major >= 22 )) || die "Se necesita Node.js 22 o superior (versión actual: $(node -v 2>/dev/null || echo ninguna))."
+  (( node_major >= 24 )) || echo "AVISO: el proyecto declara Node.js 24; se compila con $(node -v). Las comprobaciones de la compilación siguen siendo obligatorias."
+  for var in NOTION_TOKEN PUBLIC_N8N_WEBHOOK PUBLIC_N8N_COURSE_WEBHOOK; do
+    grep -Eq "^${var}=.+" "$ENV_FILE" || die "Falta $var en $ENV_FILE. La compilación de producción lo exige."
+  done
 
   WORK="$(mktemp -d)"
   BUILD_DIR="$WORK/src"
