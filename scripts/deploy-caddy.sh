@@ -13,6 +13,7 @@
 # REF (por defecto origin/main), CADDYFILE (por defecto /etc/caddy/Caddyfile),
 # BACKUP_DIR (por defecto /var/backups/travelagentia), DOMAIN (por defecto travelagentia.com).
 set -Eeuo pipefail
+trap 'echo "ERROR: fallo inesperado en la línea $LINENO de $0." >&2' ERR
 
 MODE="${1:-}"
 DOMAIN="${DOMAIN:-travelagentia.com}"
@@ -67,11 +68,11 @@ require_site_root() {
   local sites
   if sites="$(caddy_sites)"; then
     local ours others
-    ours="$(awk -F'\t' -v d="$DOMAIN" '$1 == d || $1 == "www." d' <<<"$sites" | grep -F "root:" | sed 's/.*root://' | sort -u)"
+    ours="$(awk -F'\t' -v d="$DOMAIN" '$1 == d || $1 == "www." d' <<<"$sites" | grep -F "root:" | sed 's/.*root://' | sort -u || true)"
     grep -qxF -e "$SITE_ROOT" -e "$given" <<<"$ours" \
       || die "La configuración de Caddy no sirve $DOMAIN desde $SITE_ROOT. Raíces encontradas: ${ours:-ninguna}"
     # Ningún otro sitio puede usar este directorio, ni uno que esté dentro o por encima.
-    others="$(awk -F'\t' -v d="$DOMAIN" '$1 != d && $1 != "www." d' <<<"$sites" | grep -F "root:" | sed 's/^\([^\t]*\)\troot:/\1 /')"
+    others="$(awk -F'\t' -v d="$DOMAIN" '$1 != d && $1 != "www." d' <<<"$sites" | grep -F "root:" | sed 's/^\([^\t]*\)\troot:/\1 /' || true)"
     while read -r host root; do
       [[ -z "$root" ]] && continue
       root="$(realpath -m "$root")"
@@ -153,7 +154,7 @@ show_changes() {
   echo "Ficheros que se eliminarán:    $(grep -c '^\*deleting' <<<"$changes" || true)"
   if grep -q '^\*deleting' <<<"$changes"; then
     echo "Eliminaciones (las 40 primeras; los antiguos _astro/* son normales):"
-    grep '^\*deleting' <<<"$changes" | grep -v ' _astro/' | head -40
+    grep '^\*deleting' <<<"$changes" | grep -v ' _astro/' | head -40 || true
   fi
 }
 
@@ -207,7 +208,7 @@ case "$MODE" in
   rollback)
     [[ -n "${SITE_ROOT:-}" ]] || die "Define SITE_ROOT."
     SITE_ROOT="$(realpath -e "$SITE_ROOT")"
-    BACKUP="${2:-$(ls -1d "$BACKUP_DIR"/site-* 2>/dev/null | tail -1)}"
+    BACKUP="${2:-$(ls -1d "$BACKUP_DIR"/site-* 2>/dev/null | tail -1 || true)}"
     [[ -n "$BACKUP" && -f "$BACKUP/index.html" ]] || die "No hay copia válida en $BACKUP_DIR."
     read -r -p "Escribe 'restaurar' para volver a $BACKUP en $SITE_ROOT: " answer
     [[ "$answer" == restaurar ]] || die "Cancelado."
